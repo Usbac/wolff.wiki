@@ -17,3 +17,5 @@ Wolff is a ridiculously small and lightweight PHP framework which follows the MV
 
 
 First time using it? Read the [Installation page](../Installation).
+
+_Wiki translation made by Rafael Amaya_
