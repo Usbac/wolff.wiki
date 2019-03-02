@@ -1,0 +1,84 @@
+The routes can be managed in a traditional way where the last part of the route can be the controller or a function of the controller.
+
+The following route:
+
+_blog/post/_
+
+Would load the `post.php` file inside the blog folder in the controller path.
+
+So, the following route:
+
+_blog/post/sayHi_
+
+Will call the sayHi function in the post controller class if it exists.
+
+## Add
+
+Routes can also be managed in a cleaner/modern way. In the `system/routes.php` file you can define routes, its parameters and what to do.
+
+The following block of code can be added to `system/routes.php`
+
+```php
+Route::add('main_page', function() {
+	$this->load->controller('home');
+});
+```
+
+It will load the home controller when accessing to example.com/main_page, obviously you can add more stuff to the function.
+
+The following block of code:
+
+```php
+Route::add('main_page/hi', function() {
+	$this->load->controller('home/sayHi');
+});
+```
+
+Will load the sayHi function in the home controller when accessing to example.com/main_page/hi
+
+## Add with parameters
+
+You can use get parameters in the URL
+
+The following block of code
+
+```php
+Route::add('main_page/{name}', function() {
+	echo $_GET['name'];
+});
+```
+
+Will take the second part of the route as a get variable which you can get from the common $_GET array using its name as the key, variables should be put between brackets and only be alphanumeric characters.
+
+## Block
+
+Routes can also be blocked using the block function. When blocking a page if anyone tries to gain access to it, they will be redirected to the 404 page.
+
+The following block of code
+
+```php
+Route::block('main_page');
+```
+
+Will block the access to example.com/main_page only
+
+## Block recursively
+
+You can block any subroute using the * symbol
+
+```php
+Route::block(‘main_page/contact/*’);
+
+This will block any route that has access to any [main_page/contact] subdirectory, keep in mind that [main_page/contact] itself will still be accessible
+
+## Redirect
+
+You can redirect one route to another. When doing it, a 301 HTTP response code will be returned.
+
+Route::redirect(‘page1’, page2’);
+
+With this the route of page1 will redirect to page2, you can specify an HTTP response code if you want.
+
+Route::redirect(‘page1’, page2’, 200);
+
+Will do the same but returning a 200 HTTP response code.
