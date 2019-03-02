@@ -67,18 +67,23 @@ Will block the access to example.com/main_page only
 You can block any subroute using the * symbol
 
 ```php
-Route::block(‘main_page/contact/*’);
+Route::block('main_page/contact/*');
+```
 
-This will block any route that has access to any [main_page/contact] subdirectory, keep in mind that [main_page/contact] itself will still be accessible
+This will block any route that has access to any _main_page/contact_ subdirectory, keep in mind that _main_page/contact_ itself will still be accessible
 
 ## Redirect
 
 You can redirect one route to another. When doing it, a 301 HTTP response code will be returned.
 
-Route::redirect(‘page1’, page2’);
+```php
+Route::redirect('page1', 'page2');
+```
 
 With this the route of page1 will redirect to page2, you can specify an HTTP response code if you want.
 
-Route::redirect(‘page1’, page2’, 200);
+```php
+Route::redirect('page1', 'page2', 200);
+```
 
 Will do the same but returning a 200 HTTP response code.
