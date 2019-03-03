@@ -11,7 +11,7 @@ $this->load->view('page', $data);
 
  then in the view you can print the variables that are in that array using the brackets tag, this way:
 ```php
-{{message}}
+{{$message}}
 ```
 
 This will print the 'message' key in the data array, is the equivalent to:
@@ -40,26 +40,6 @@ You can do this:
 {% foreach ($array as $key => $value): %}
     // code
 {% endfor %}
-```
-
-## Conditionals
-
-There's the short way for doing conditional if statements.
-
-Instead of this:
-
-```php
-<?php if ($variable): ?>
-    // code
-<?php endif ?>
-```
-
-You can do this:
-
-```php
-{% variable %}?
-    // code
-{% endif %}
 ```
 
 The template system of Wolff only works in the views and is completely optional, so you can write normal php code if you want to.
