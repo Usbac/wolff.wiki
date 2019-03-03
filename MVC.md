@@ -8,7 +8,9 @@ A home.php model should look like this:
 
 
 ```php
-class Model_home extends Model {
+namespace App\Model;
+
+class home extends \System\Model {
 
     public function index() {
 
@@ -16,7 +18,7 @@ class Model_home extends Model {
 }
 ```
 
-A model class must extend from Model, have a public index function, and the class name must have this format: Model_{nameOfTheFile}.
+A model class must extend from \System\Model, have its namespace as its route, have a public index function, and the classname must be the same as the filename that contains the class.
 
 The index function is called when loading the model.
 
@@ -37,7 +39,9 @@ The controllers should be in the main/controller folder with its name in lowerca
 A home.php controller should look like this:
 
 ```php
-class Controller_home extends Model {
+namespace App\Controller;
+
+class home extends \System\Controller {
 
     public function index() {
 
@@ -45,7 +49,7 @@ class Controller_home extends Model {
 }
 ```
 
-A controller class must extend from Controller, have a public index function, and the class name must have this format: Controller_{nameOfTheFile}.
+A controller class must extend from \System\Controller, have its namespace as its route, have a public index function, and the classname must be the same as the filename that contains the class.
 
 The index function is called when loading the controller.
 
@@ -68,9 +72,11 @@ The libraries should be in the main/library folder with its name in lowercase an
 A home.php library should look like this:
 
 ```php
-class Library_home {
+namespace App\Library;
+
+class home {
 
 }
 ```
 
-The class name must have this format: Library_{nameOfTheFile}
+A library class must have its namespace as its route and the classname must be the same as the filename that contains the class.
