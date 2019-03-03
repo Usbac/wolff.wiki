@@ -75,7 +75,7 @@ You can use the data in the view this way:
 Or even better, use the template system of Wolff:
 
 ```php
-{{msg}}
+{{$msg}}
 ```
 
 ## Language
@@ -139,13 +139,13 @@ A library is just a class that has some functions that don’t fit in the contro
 Loading a library:
 
 ```php
-$this->load->library('math');
+$math_library = $this->load->library('math');
 ```
 
 It will look for the `main/library/math.php` file
 
-After that you can call a function of the math library this way:
+After that you can call a function of the math library the normal way:
 
 ```php
-$this->math->function();
+$math_library->function();
 ```
