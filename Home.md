@@ -16,6 +16,4 @@ Wolff is a ridiculously small and lightweight PHP framework which follows the MV
 * **Dynamic**: You can work however you want without strictly following the Wolff design.
 
 
-First time using it? Read the [Installation page](../Installation).
-
 _Wiki translation made by Rafael Amaya_
