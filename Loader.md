@@ -52,6 +52,8 @@ $this->load->view('home');
 
 This will load the `home.html` file inside the main/view folder, if the file with html extension doesn't exists, the loader will try with the php extension (in this case equivalent to `main/view/home.php`).
 
+### Sending data
+
 You can pass data to the view using an array like this:
 
 ```php
@@ -77,6 +79,19 @@ Or even better, use the template system of Wolff:
 ```php
 {{$msg}}
 ```
+
+### Cache
+
+The views use by default a cache system, when loading a view a file titled `tmp_{fileDirectory}.php` will be created in the cache folder if it doesn't exists already, so the view will be loader from that file and any change made to the original file will not be displayed.
+
+You can perfectly refresh the cache deleting the cache folder content.
+
+If you want to force a view to don't use the cache system, you can pass a false value to the loader view function as the third parameter.
+
+```php
+$this->load->view('home', $data, false);
+```
+This will force that view to don't use the cache system, keep in mind that the loading time could increase due to this.
 
 ## Language
 
@@ -127,9 +142,9 @@ $this->load->view('home', $data);
 And finally in the view you can do this:
 
 ```php
-<?php echo $language[‘header’]; ?>
+<?php echo $language['header']; ?>
 
-<?php echo $language[‘message’]; ?>
+<?php echo $language['message']; ?>
 ```
 
 ## Library
