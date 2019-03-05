@@ -8,7 +8,7 @@ A home.php model should look like this:
 
 
 ```php
-namespace App\Model;
+namespace Model;
 
 class home extends \System\Model {
 
@@ -39,7 +39,7 @@ The controllers should be in the main/controller folder with its name in lowerca
 A home.php controller should look like this:
 
 ```php
-namespace App\Controller;
+namespace Controller;
 
 class home extends \System\Controller {
 
@@ -72,7 +72,7 @@ The libraries should be in the main/library folder with its name in lowercase an
 A home.php library should look like this:
 
 ```php
-namespace App\Library;
+namespace Library;
 
 class home {
 
