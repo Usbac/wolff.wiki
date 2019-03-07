@@ -1,6 +1,6 @@
 The loader class is the one in charge of loading the models, views, controllers, languages and libraries in Wolff.
 
-Any controller and model that is instantiated already comes with its loader named ‘load’.
+Any controller and model that is instantiated already comes with its loader named 'load'.
 
 ## Model
 
@@ -9,13 +9,13 @@ Loading a model named home is easy:
 $this->load->model('home');
 ```
 
-This will load the `home.php` file inside the main/model folder, if it is in a sub directory you must specify it like this:
+This will load the `home.php` file inside the app/model folder, if it is in a sub directory you must specify it like this:
 
 ```php
 $this->load->model('subfolder/home');
 ```
 
-That will load the `main/model/subfolder/home.php` file.
+That will load the `app/model/subfolder/home.php` file.
 
 
 ## Controller
@@ -50,7 +50,7 @@ For the views it is the same:
 $this->load->view('home');
 ```
 
-This will load the `home.html` file inside the main/view folder, if the file with html extension doesn't exists, the loader will try with the php extension (in this case equivalent to `main/view/home.php`).
+This will load the `home.html` file inside the app/view folder, if the file with html extension doesn't exists, the loader will try with the php extension (in this case equivalent to `app/view/home.php`).
 
 ### Sending data
 
@@ -107,7 +107,7 @@ The language file path is determined by the language constant established in the
 define('LANGUAGE', 'english');
 ```
 
-If the language constant is _english_, it will look for the `main/language/english/home.php` file. Otherwise, if the language constant is _español_ it will look for the `main/language/español/home.php` file.
+If the language constant is _english_, it will look for the `app/language/english/home.php` file. Otherwise, if the language constant is _español_ it will look for the `app/language/español/home.php` file.
 
 You can also specify a different language when loading it if you want, like this:
 
@@ -117,7 +117,7 @@ $this->load->language('home', 'español');
 
 This will load the spanish language for home no matter the language constant specified in the `config.php` file.
 
-You can create multiple folders for multiple languages in the main/language folder.
+You can create multiple folders for multiple languages in the app/language folder.
 
 So you can have a home language file like this:
 
@@ -157,7 +157,7 @@ Loading a library:
 $math_library = $this->load->library('math');
 ```
 
-It will look for the `main/library/math.php` file
+It will look for the `app/library/math.php` file
 
 After that you can call a function of the math library the normal way:
 
