@@ -16,7 +16,11 @@ The `config.php` file has the following options:
 
 ### Page
 
-* **APP**: the directory of the app relative to the server root, if you have Wolff at your root folder (like: `html_public/`) leave it as '/app/', if you have Wolff inside a folder named project2, write '/project2/app/'.
+* **PROJECT_ROOT**: the directory of the Wolff project relative to the server root, if you have Wolff at your root folder (like: `html_public/`) leave it as '/', if you have Wolff inside a folder named project2, write '/project2/'.
+
+* **APP**: the directory of the app folder relative to the server root, it's recommended to leave as it is.
+
+* **PUBLIC_DIR**: the directory of the public folder relative to the server root, it's recommended to leave as it is.
 
 * **PAGE_TITLE**: the page meta title.
 
