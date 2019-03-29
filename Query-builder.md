@@ -7,7 +7,7 @@ Every model has its own easql accessible through `$this->easql`;
 ## The basics
 
 The following methods do exists in Easql: **select**, **delete**, **inner**, **left**, **right**, **on**, **where**, **order**, **count**, **distinct**.
-The do method takes as parameter the database connection, it's the one that makes the query and returns result as an associative array.
+The do method it's the one that makes the query and returns the result as an associative array.
 
 Making a SELECT query is quite simple:
 
