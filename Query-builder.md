@@ -35,7 +35,7 @@ The **do** method will execute a query using the variables of easql and then wil
 
 ### Using arrays
 
-The where, on and select methods can take as parameter a string or an array. When passing an array, it will be imploded into a string using AND or commas as separator (depending of the method obviously).
+The **where**, **on** and **select** methods can take as parameter a string or an array. When passing an array, it will be imploded into a string using AND or commas as separator (depending of the method obviously).
 
 This both are equal:
 
@@ -168,7 +168,7 @@ $this->easql->delete('tablename')->where('field = 1')->do();
 
 ## Clear
 
-After you call the do method to run a query, all of the easql variables get cleared automatically.
+After you call the **do** method to run a query, all of the easql variables get cleared automatically.
 
 ```php
 $this->easql->order('name');
@@ -205,4 +205,4 @@ Is the equivalent to this:
 SELECT * FROM tablename
 ```
 
-The order hasn't been executed because of the clear method between it and the do call.****
+The order hasn't been executed because of the clear method between it and the do call.
