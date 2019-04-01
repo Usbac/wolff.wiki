@@ -152,6 +152,36 @@ Is the equivalent to this:
 SELECT * FROM tablename INNER JOIN secondtable AS second ON second.field1 = tablename.field1;
 ```
 
+## Fast queries
+
+Easql has some methods that doesn't require to call the `do` method. 
+
+Keep in mind that these methods aren't afected by the variables previously declared in Easql, so you don't need to worry about calling the `clear` method before calling these.
+
+### SelectAll
+
+Will make a `SELECT * FROM tablename` query:
+
+```php
+$this->easql->selectAll('tablename');
+```
+
+### CountAll
+
+Will make a `SELECT COUNT(*) FROM tablename` query:
+
+```php
+$this->easql->countAll('tablename');
+```
+
+### DeleteAll
+
+Will make a `DELETE FROM tablename` query:
+
+```php
+$this->easql->deleteAll('tablename');
+```
+
 ## Delete
 
 A `DELETE FROM tablename`:
