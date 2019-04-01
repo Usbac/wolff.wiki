@@ -1,7 +1,7 @@
 The upload class simplifies the process of uploading files to the server. 
 Every Controller class has its own upload class.
 
-## Configuration
+## General
 
 ### Max size
 
@@ -34,9 +34,20 @@ You can get the choosen directory this way:
 $this->upload->getDirectory();
 ```
 
+### Last file
+
+To get information about the last file uploaded, you can use the `getLastFile` method:
+
+```php
+$this->upload->getLastFile();
+```
+
+That will return an array with information about the file name, file type, file size, directory, uploader IP, upload date and any upload error.
+
+
 ## Format match
 
-You can validate a file format using the matchFormat method.
+You can validate a file format using the `matchFormat` method.
 
 It will return true if the file matches the formats especified:
 
@@ -62,7 +73,7 @@ First create a form in your view like this:
 </form> 
 ```
 
-Then in your controller create a function named _upload_ with the following code:
+Then in your controller create a function named `upload` with the following code:
 
 ```php
 //Optional configuration
