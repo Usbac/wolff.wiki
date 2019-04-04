@@ -1,5 +1,7 @@
 The template system of Wolff allows you to write cleaner PHP code in your views, avoiding things like the PHP tags.
 
+It only works in the views and is completely optional, so you can write normal PHP code if you want to.
+
 ## Variables
 
 When loading a view from a controller, you can pass as parameter an associative array with data in it:
@@ -42,4 +44,83 @@ You can do this:
 {% endfor %}
 ```
 
-The template system of Wolff only works in the views and is completely optional, so you can write normal php code if you want to.
+## Conditionals
+
+To write conditional statements, put your variable before an interrogation symbol, all of this inside brackets. 
+
+```php
+{ $foo? }
+    // code
+{?}
+```
+
+That is the equivalent to this:
+
+```php
+<?php if ($foo): ?>
+    // code
+<?php endif; ?>
+```
+
+To write else if:
+
+```php
+{ $foo? }
+    // code
+{ else $foo2 }
+    // more code
+{?}
+```
+
+## Loops
+
+You can write for loops the following way:
+
+```php
+{ for $array as $key=>$value }
+    // code
+{ for }
+```
+
+That is the equivalent to this:
+
+```php
+<?php foreach ($array as $key=>$value): ?>
+    // code
+<?php endforeach; ?>
+```
+
+You can also write for loops this way:
+
+```php
+{ for $array as $element }
+    // code
+{ for }
+```
+
+## Functions
+
+The template system of Wolff has some abbreviated functions to make the code cleaner.
+
+To use a function only write its' name followed by a vertical bar and the variable name all inside the print tags. 
+Like this:
+
+```php
+{{ upper|$title }}
+```
+
+In this case, that will print the `$title` variable in uppercase.
+
+### List
+
+This are the available functions and their PHP equivalent:
+
+| Template | PHP Function     | Description                                    |
+| ---------|----------------- |------------------------------------------------|
+| especial | htmlspecialchars | converts predefined characters to HTML entities|
+| upper    | strtoupper       | all text to uppercase                          |
+| lower    | strtolower       | all text to lowercase                          |
+| upperf   | ucfirst          | first letter to uppercase                      |
+| length   | strlen           | string length                                  |
+| title    | ucwords          | all first word letters to uppercase            |
+| trim     | trim             | whitespace stripped from the beginning and end |
