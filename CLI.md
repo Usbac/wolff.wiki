@@ -23,7 +23,7 @@ ls controllers
 
 That will show you a list of all the controllers.
 
-The function can be called using `controllers`, `models`, `views`, `extensions`, `libraries`, `languages`, `public` (to display the files in the public folder) and `config`.
+The function can be called using `controllers`, `models`, `views`, `extensions`, `libraries`, `languages`, `routes`, `public` (to display the files in the public folder) and `config`.
 
 ## Create
 
