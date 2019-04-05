@@ -23,7 +23,19 @@ ls controllers
 
 That will show you a list of all the controllers.
 
-The function can be called using `controllers`, `models`, `views`, `extensions`, `libraries`, `languages`, `routes`, `public` (to display the files in the public folder) and `config`.
+The function can be called followed by one of these commands:
+
+* `controllers`: All the controllers
+* `models`: Available models
+* `views`: Available views (php and html)
+* `extensions`: Available extensions
+* `libraries`: Available libraries
+* `languages`: Available languages
+* `routes`: Declared routes
+* `blocked`: Blocked routes
+* `redirects`: Route redirections
+* `public`: Files in the public folder
+* `config`: Config constants defined in config.php
 
 ## Create
 
@@ -300,6 +312,18 @@ Example deleting the homepage view
 ```
 rm view homepage.html
 ```
+
+
+## Export
+
+This will export the indicated query in a .csv file.
+
+Example:
+```php
+export SELECT * FROM tablename WHERE 1
+```
+
+That will export all the content of the table named tablename in a .csv file and will put it inside the _cli_ folder.
 
 
 ## Set
