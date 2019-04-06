@@ -182,6 +182,21 @@ Will make a `DELETE FROM tablename` query:
 $this->easql->deleteAll('tablename');
 ```
 
+## Last query
+
+You can get the last query executed by easql calling `getLastQuery`.
+
+```php
+$this->easql->getLastQuery();
+```
+
+And you can run the last query calling only the `doLastQuery` method: 
+
+```php
+$this->easql->doLastQuery();
+```
+
+
 ## Delete
 
 A `DELETE FROM tablename`:
