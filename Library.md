@@ -1,11 +1,130 @@
-Beside the custom libraries you can use and create in Wolff, there’s the system library which has some static functions.
+Beside the custom libraries you can use and create in Wolff, there’s the standard library which is used by Wolff, but you can use it too, it has some helper functions.
 
-If you want to know if the subfolder/home controller exists you can take advantage of the system library functions, using this:
+The system library is located in `system/std-library.php`
+
+## Exists
+
+If you want to know if an element exists in Wolff, you can use the exists methods which return true if that element exists, or false otherwise.
+
+As an example, if you want to know if the subfolder/home controller exists you can use this:
 
 ```php
 Library::controllerExists('subfolder/home');
 ```
 
-There are other useful functions like modelExists, viewExists, languageExists and getModelPath, getViewPath, getControllerPath, getLanguagePath, sanitizeURL, etc.
+The same can be applied to models, views and much more. Using the `modelExists`, `functionExists`, `viewExists`, `languageExists` and `libraryExists`.
 
-The system library is located in `system/library.php`
+
+## Path
+
+You can get the complete path of an element (relative to the server root folder) calling the path methods which return a string with the respective path.
+
+As an example, if you want to know the subfolder/home controller path you can use this:
+
+```php
+Library::getControllerPath('subfolder/home');
+```
+
+The same can be applied to models, views and much more. Using the `getModelPath`, `getControllerPath`, `getViewPath` and `getLanguagePath`.
+
+
+## Others
+
+### strContains
+
+Returns true if a string contains a substring.
+
+```php
+strContains('Lorem ipsum dolor sit amet', 'sit');
+//Returns true
+```
+
+### echod
+
+Echo a variable and then die (for debugging purposes).
+
+```php
+echod('Lorem ipsum dolor sit amet');
+```
+
+### printr
+
+Print an array in a nice looking way
+
+```php
+$array = array('laravel', 'codeigniter', 'wolff', 'yii');
+printr($array);
+```
+
+### printrd
+
+Print an array in a nice looking way and then die
+
+```php
+$array = array('laravel', 'codeigniter', 'wolff', 'yii');
+printrd($array);
+```
+
+### extensionsEnabled
+
+Returns true if the extensions are enabled, false otherwise
+
+```php
+extensionsEnabled();
+```
+
+### currentLanguage
+
+Returns the name of the current language being used by the project
+
+```php
+currentLanguage();
+```
+
+### dumpd
+
+Var dump a variable and then die (for debugging purposes).
+
+```php
+$str = 'Hello world';
+dumpd($str);
+```
+
+### arrayFirst
+
+Returns the first element of an array or false if null.
+
+```php
+$array = array(0, 1, 2, 3, 4);
+arrayFirst($array);
+
+//Returns 0
+```
+
+### wolffVersion
+
+Returns the current version of Wolff defined in the composer.json file.
+
+```php
+wolffVersion();
+//In this case it should return 0.9.1
+```
+
+### arrayToCsv
+
+Convert an array result into a csv file and then downloads it.
+
+```php
+$array = array(
+    0 => array(
+        'name' => 'John Doe',
+        'email' => 'john@example.com'
+    ),
+    1 => array(
+        'name' => 'Jane Doe',
+        'email' => 'jane@example.com'
+    ),
+);
+
+arrayToCsv($array, 'filename');
+```
