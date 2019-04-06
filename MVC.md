@@ -2,7 +2,7 @@ Wolff uses the MVC pattern with extra elements like a Language and Library syste
 
 ## Model
 
-The models should be in the main/model folder with its name in lowercase and with php extension.
+The models should be in the app/model folder with its name in lowercase and with php extension.
 
 A home.php model should look like this:
 
@@ -10,7 +10,7 @@ A home.php model should look like this:
 ```php
 namespace Model;
 
-class home extends \System\Model {
+class home extends \Core\Model {
 
     public function index() {
 
@@ -18,19 +18,32 @@ class home extends \System\Model {
 }
 ```
 
-A model class must extend from \System\Model, have its namespace as its route, have a public index function, and the classname must be the same as the filename that contains the class.
+A model class must extend from \Core\Model, have its namespace as its route, have a public index function, and the classname must be the same as the filename that contains the class.
 
 The index function is called when loading the model.
 
-The models come with its database connection named _db_, the credentials/variables it uses are taken from the `config.php` file, so making a query in the model look like this:
+The models come with its database connection named _db_, the credentials/variables it uses are taken from the `config.php` file, so making a query in the model looks like this:
 
 ```php
-$this->db->query('SELECT * FROM table');
+$this->db->run('SELECT * FROM table');
 ```
+
+You can prepare a query passing an array as the second parameter
+
+```php
+$this->db->run('SELECT * FROM users WHERE id = ?', [$id]); 
+```
+
+And even export the result to a csv file
+
+```php
+$this->db->toCsv('filename', 'SELECT * FROM users'); 
+```
+
 
 ## View
 
-The views should be in the main/view folder with its name in lowercase and with html or php extension.
+The views should be in the app/view folder with its name in lowercase and with html or php extension.
 
 ## Controller
 
@@ -41,7 +54,7 @@ A home.php controller should look like this:
 ```php
 namespace Controller;
 
-class home extends \System\Controller {
+class home extends \Core\Controller {
 
     public function index() {
 
@@ -49,13 +62,13 @@ class home extends \System\Controller {
 }
 ```
 
-A controller class must extend from \System\Controller, have its namespace as its route, have a public index function, and the classname must be the same as the filename that contains the class.
+A controller class must extend from \Core\Controller, have its namespace as its route, have a public index function, and the classname must be the same as the filename that contains the class.
 
 The index function is called when loading the controller.
 
 ## Language
 
-A language must be in the main/language/{languageOfChoice} folder and have a php extension, the language must have an associative array to return to the class calling it.
+A language must be in the app/language/{languageOfChoice} folder and have a php extension, the language must have an associative array to return to the class calling it.
 
 A home.php language should look like this:
 
@@ -67,7 +80,7 @@ $data['album'] = 'Sleep Well Beast';
 
 ## Library
 
-The libraries should be in the main/library folder with its name in lowercase and with php extension.
+The libraries should be in the app/library folder with its name in lowercase and with php extension.
 
 A home.php library should look like this:
 
