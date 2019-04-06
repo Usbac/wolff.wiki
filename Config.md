@@ -4,7 +4,7 @@ The `config.php` file has the following options:
 
 ### Server
 
-* **DBMS**: the database management system, you can choose between 'mysqli', 'postgresql' and 'pdo'.
+* **DBMS**: the database management system, you can choose between 'mysql', 'pgsql' and 'sqlite'.
 
 * **SERVER**: the database host name (usually it’s refered to as localhost).
 
@@ -27,3 +27,5 @@ The `config.php` file has the following options:
 * **MAIN_PAGE**: the site's home page.
 
 * **LANGUAGE**: the site's main language, you can create a new language later and change it if you want.
+
+* **EXTENSIONS**: the extension status, true for enable them, false for disable them.
