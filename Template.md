@@ -46,7 +46,7 @@ You can do this:
 
 ## Conditionals
 
-To write conditional statements, put your variable before an interrogation symbol, all of this inside brackets. 
+To write conditional statements, put your variable/condition before an interrogation symbol, all of this inside brackets. 
 
 ```php
 { $foo? }
@@ -74,12 +74,12 @@ To write else if:
 
 ## Loops
 
-You can write for loops the following way:
+You can write foreach loops the following way:
 
 ```php
 { for $array as $key=>$value }
     // code
-{ for }
+{ foreach }
 ```
 
 That is the equivalent to this:
@@ -90,12 +90,28 @@ That is the equivalent to this:
 <?php endforeach; ?>
 ```
 
-You can also write for loops this way:
+You can also write foreach loops this way:
 
 ```php
 { for $array as $element }
     // code
-{ for }
+{ foreach }
+```
+
+You can write traditional for loops too:
+
+```php
+{ for i in (0, 10) }
+    {{$i}}
+{for}
+```
+
+The same but using variables:
+
+```php
+{ for i in (0, strlen($text)) }
+    {{$i}}
+{for}
 ```
 
 ## Functions
@@ -111,19 +127,28 @@ Like this:
 
 In this case, that will print the `$title` variable in uppercase.
 
+```php
+{{ repeat(3)|$title }}
+```
+
+In this case, that will print the `$title` variable three times.
+
 ### List
 
 This are the available functions and their PHP equivalent:
 
-| Template  | PHP Function     | Description                                    |
-| ----------|----------------- |------------------------------------------------|
-| especial  | htmlspecialchars | converts predefined characters to HTML entities|
-| upper     | strtoupper       | all text to uppercase                          |
-| lower     | strtolower       | all text to lowercase                          |
-| upperf    | ucfirst          | first letter to uppercase                      |
-| length    | strlen           | string length                                  |
-| title     | ucwords          | all first word letters to uppercase            |
-| md5       | md5              | md5 hash value                                 |
-| countwords| str_word_count   | number of words                                |
-| trim      | trim             | whitespace stripped from the beginning and end |
-| nl2br     | nl2br            | insert HTML line breaks before newlines        |
+| Template    | PHP Function     | Description                                    |
+| ------------|----------------- |------------------------------------------------|
+| e           | htmlspecialchars<br>strip_tags | perfect for avoiding xss         |
+| especial    | htmlspecialchars | converts predefined characters to HTML entities|
+| upper       | strtoupper       | all text to uppercase                          |
+| lower       | strtolower       | all text to lowercase                          |
+| upperf      | ucfirst          | first letter to uppercase                      |
+| length      | strlen           | string length                                  |
+| title       | ucwords          | all first word letters to uppercase            |
+| md5         | md5              | md5 hash value                                 |
+| countwords  | str_word_count   | number of words                                |
+| trim        | trim             | whitespace stripped from the beginning and end |
+| nl2br       | nl2br            | insert HTML line breaks before newlines        |
+| join(var)   | implode          | Join an array by a text (var)                  |
+| repeat(var) | str_repeat       | repeat a string fixed number of times (var)    |
