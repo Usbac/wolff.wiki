@@ -1,4 +1,4 @@
-Beside the custom libraries you can use and create in Wolff, there’s the standard library which is used by Wolff, but you can use it too, it has some helper functions.
+Beside the custom libraries you can use and create in Wolff, there’s the standard library which is used by Wolff, but you can use it too, it has some helper functions and they are accessible from anywhere inside Wolff.
 
 The system library is located in `system/std-library.php`
 
@@ -9,7 +9,7 @@ If you want to know if an element exists in Wolff, you can use the exists method
 As an example, if you want to know if the subfolder/home controller exists you can use this:
 
 ```php
-Library::controllerExists('subfolder/home');
+controllerExists('subfolder/home');
 ```
 
 The same can be applied to models, views and much more. Using the `modelExists`, `functionExists`, `viewExists`, `languageExists` and `libraryExists`.
@@ -22,7 +22,7 @@ You can get the complete path of an element (relative to the server root folder)
 As an example, if you want to know the subfolder/home controller path you can use this:
 
 ```php
-Library::getControllerPath('subfolder/home');
+getControllerPath('subfolder/home');
 ```
 
 The same can be applied to models, views and much more. Using the `getModelPath`, `getControllerPath`, `getViewPath`, `getLanguagePath` and `getLibraryPath`.
