@@ -39,14 +39,14 @@ The function can be called followed by one of these commands:
 
 ## Create
 
-You can create multiple elements in a fast way using the `create` function.
+You can create multiple elements in a fast way using the `mk` function.
 
 ### Controller
 
 Creating a new controller:
 
 ```
-create controller homepage
+mk controller homepage
 ```
 
 That will create a homepage.php file inside the app/controller folder with the following code inside:
@@ -68,7 +68,7 @@ class homepage extends \System\Controller {
 If you specify a path like this:
 
 ```
-create controller sub/homepage
+mk controller sub/homepage
 ```
 
 And the sub folder doesn't exist, it will be created automatically.
@@ -79,7 +79,7 @@ And the sub folder doesn't exist, it will be created automatically.
 Creating a new model:
 
 ```
-create model homepage
+mk model homepage
 ```
 
 That will create a homepage.php file inside the app/model folder with the following code inside:
@@ -101,7 +101,7 @@ class homepage extends \System\Model {
 If you specify a path like this:
 
 ```
-create model sub/homepage
+mk model sub/homepage
 ```
 
 And the sub folder doesn't exist, it will be created automatically.
@@ -112,7 +112,7 @@ And the sub folder doesn't exist, it will be created automatically.
 Creating a new view:
 
 ```
-create library homepage
+mk view homepage
 ```
 
 That will create a homepage.php file inside the app/view folder with the following code inside:
@@ -136,7 +136,7 @@ That will create a homepage.php file inside the app/view folder with the followi
 If you specify a path like this:
 
 ```
-create view sub/homepage
+mk view sub/homepage
 ```
 
 And the sub folder doesn't exist, it will be created automatically.
@@ -147,7 +147,7 @@ And the sub folder doesn't exist, it will be created automatically.
 Creating a new library:
 
 ```
-create library homepage
+mk library homepage
 ```
 
 That will create a homepage.php file inside the app/library folder with the following code inside:
@@ -169,7 +169,7 @@ class homepage {
 If you specify a path like this:
 
 ```
-create library sub/homepage
+mk library sub/homepage
 ```
 
 And the sub folder doesn't exist, it will be created automatically.
@@ -180,7 +180,7 @@ And the sub folder doesn't exist, it will be created automatically.
 Creating a new extension:
 
 ```
-create extension homepage
+mk extension homepage
 ```
 
 After running the previous command, you will be asked to enter the extension name, description, version and author.
@@ -216,7 +216,7 @@ The text inside brackets will be obviously replaced with the data you introduced
 Creating a new page:
 
 ```
-create extension homepage
+mk page homepage
 ```
 
 That will create a controller, model and view for the homepage automatically.
@@ -227,7 +227,7 @@ That will create a controller, model and view for the homepage automatically.
 Creating a new language:
 
 ```
-create language spanish
+mk language spanish
 ```
 
 That will create the spanish folder inside the app/language folder.
@@ -238,8 +238,10 @@ That will create the spanish folder inside the app/language folder.
 Creating a route
 
 ```
-create route page homepage
+mk route page homepage
 ```
+
+The first parameter after route is the desired route, the second is the controller which will be loaded.
 
 That will add the following code to the Routes.php file inside the system folder:
 
@@ -249,15 +251,13 @@ Route::add("page", function() {
 });
 ```
 
-The first parameter after route is the desired route, the second is the controller which will be loaded.
-
 
 ### Block
 
 Creating a block for a route
 
 ```
-create block homepage
+mk block homepage
 ```
 
 That will add the following code to the Routes.php file inside the system folder:
@@ -274,7 +274,7 @@ The first parameter after route is the desired route to block.
 Creating a redirection for a route
 
 ```
-create redirect original homepage
+mk redirect original homepage
 ```
 
 That will add the following code to the Routes.php file inside the system folder:
@@ -288,7 +288,7 @@ The first parameter after route is the origin route, the second is the destiny.
 You can pass an optional third parameter which will be the HTTP response code like this:
 
 ```
-create redirect original homepage 200
+mk redirect original homepage 200
 ```
 
 ## Delete
