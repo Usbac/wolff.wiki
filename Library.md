@@ -25,7 +25,7 @@ As an example, if you want to know the subfolder/home controller path you can us
 Library::getControllerPath('subfolder/home');
 ```
 
-The same can be applied to models, views and much more. Using the `getModelPath`, `getControllerPath`, `getViewPath` and `getLanguagePath`.
+The same can be applied to models, views and much more. Using the `getModelPath`, `getControllerPath`, `getViewPath`, `getLanguagePath` and `getLibraryPath`.
 
 
 ## Others
