@@ -18,7 +18,7 @@ This will download the rest of the required files and then you will be done :)
 
 ### 2.- Packagist
 
-The other way to install Wolff is through Packagist: open your terminal, move to the folder where the Wolff content is and run the following command:
+The other way to install Wolff is through Packagist: open your terminal, move to the folder where you want Wolff to be installed and run the following command:
 
 `composer create-project "usbac/Wolff @dev"`
 
