@@ -14,6 +14,43 @@ controllerExists('subfolder/home');
 
 The same can be applied to models, views and much more. Using the `modelExists`, `functionExists`, `viewExists`, `languageExists` and `libraryExists`.
 
+## Config
+
+You can get the config constants throught the following functions:
+
+### cacheEnabled
+
+Returns true if the cache is enabled, false otherwise.
+
+### maintenanceEnabled
+
+Returns true if the maintenance mode is enabled, false otherwise.
+
+### getLanguage
+
+Returns the current language being used by Wolff.
+
+### getDirectory
+
+Returns the system folder path.
+
+### getAppDirectory
+
+Returns the app folder path.
+
+### getPublicDirectory
+
+Returns the public folder path.
+
+### getPageTitle
+
+Returns the current page title.
+
+### getMainPage
+
+Returns the current main page.
+
+_Keep in mind that the paths returned by the config functions are relative to the server root._
 
 ## Path
 
