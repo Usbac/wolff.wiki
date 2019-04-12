@@ -10,7 +10,7 @@ A home.php model should look like this:
 ```php
 namespace Model;
 
-class home extends \Core\Model {
+class Home extends \Core\Model {
 
     public function index() {
 
@@ -54,7 +54,7 @@ A home.php controller should look like this:
 ```php
 namespace Controller;
 
-class home extends \Core\Controller {
+class Home extends \Core\Controller {
 
     public function index() {
 
@@ -87,7 +87,7 @@ A home.php library should look like this:
 ```php
 namespace Library;
 
-class home {
+class Home {
 
 }
 ```
