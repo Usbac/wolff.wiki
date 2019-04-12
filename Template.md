@@ -152,3 +152,17 @@ This are the available functions and their PHP equivalent:
 | nl2br       | nl2br            | insert HTML line breaks before newlines        |
 | join(var)   | implode          | Join an array by a text (var)                  |
 | repeat(var) | str_repeat       | repeat a string fixed number of times (var)    |
+
+## Include
+
+Instead of using the php include function. You can include other views using the `load` method.
+
+Example:
+
+```html
+<div>
+    @load(header.php)
+</div>
+```
+
+That will put all the header.php content inside the div tags.
