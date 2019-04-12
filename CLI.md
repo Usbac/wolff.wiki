@@ -35,6 +35,7 @@ The function can be called followed by one of these commands:
 * `blocked`: Blocked routes
 * `redirects`: Route redirections
 * `public`: Files in the public folder
+* `ip`: IPs in the maintenance mode white list
 * `config`: Config constants defined in config.php
 
 ## Create
@@ -291,6 +292,14 @@ You can pass an optional third parameter which will be the HTTP response code li
 mk redirect original homepage 200
 ```
 
+### IP
+
+Adding an IP to the maintenance mode white list:
+
+```
+mk ip 192.168.0.1
+```
+
 ## Delete
 
 You can delete elements using the `rm` function followed by the element type and name.
@@ -303,7 +312,7 @@ rm controller homepage
 
 That will delete the homepage.php file in the app/controller folder.
 
-The same can be applied to a `model`, `library`, `language`, or `extension`.
+The same can be applied to a `model`, `library`, `language`, `ip` or `extension`.
 
 When deleting a view, the file extension must be specified, since a view can be a php, html or phtml file.
 
@@ -339,7 +348,7 @@ set language 'spanish'
 That will replace the line where the language is defined with this:
 
 ```php
-define('LANGUAGE', 'spanish');
+define('WOLFF_LANGUAGE', 'spanish');
 ```
 
 Keep in mind that when calling the set function, the constant name doesn't need to be uppercase.
@@ -356,6 +365,6 @@ Calling the `version` function, will give you the current Wolff version.
 
 Keep in mind that the version is specified in the composer.json file.
 
-## Esc
+## E
 
 Close the Wolffie application.
