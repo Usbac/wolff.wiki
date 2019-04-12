@@ -165,3 +165,12 @@ $array = array(
 
 arrayToCsv($array, 'filename');
 ```
+
+### getClientIP
+
+Returns the current client IP.
+
+```php
+getClientIP();
+//In localhost it will return ::1
+```
