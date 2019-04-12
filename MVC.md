@@ -2,7 +2,7 @@ Wolff uses the MVC pattern with extra elements like a Language and Library syste
 
 ## Model
 
-The models should be in the app/model folder with its name in lowercase and with php extension.
+The models should be in the app/models folder with its name in lowercase and with php extension.
 
 A home.php model should look like this:
 
@@ -43,11 +43,11 @@ $this->db->toCsv('filename', 'SELECT * FROM users');
 
 ## View
 
-The views should be in the app/view folder with its name in lowercase and with html or php extension.
+The views should be in the app/views folder with its name in lowercase and with html or php extension.
 
 ## Controller
 
-The controllers should be in the main/controller folder with its name in lowercase and with php extension.
+The controllers should be in the main/controllers folder with its name in lowercase and with php extension.
 
 A home.php controller should look like this:
 
@@ -68,7 +68,7 @@ The index function is called when loading the controller.
 
 ## Language
 
-A language must be in the app/language/{languageOfChoice} folder and have a php extension, the language must have an associative array to return to the class calling it.
+A language must be in the app/languages/{languageOfChoice} folder and have a php extension, the language must have an associative array to return to the class calling it.
 
 A home.php language should look like this:
 
@@ -80,7 +80,7 @@ $data['album'] = 'Sleep Well Beast';
 
 ## Library
 
-The libraries should be in the app/library folder with its name in lowercase and with php extension.
+The libraries should be in the app/libraries folder with its name in lowercase and with php extension.
 
 A home.php library should look like this:
 
