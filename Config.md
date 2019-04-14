@@ -16,13 +16,23 @@ The `config.php` file has the following options:
 
 * **WOLFF_DBPASSWORD**: the database username password.
 
-### Page
+### Directories
 
-* **WOLFF_SYS_DIR**: the directory of the Wolff project relative to the server root, if you have Wolff at your root folder (like: `html_public/`) leave it as '/', if you have Wolff inside a folder named project2, write '/project2/'.
+* **WOLFF_SYS_DIR**: the directory of the Wolff project.
 
-* **WOLFF_APP_DIR**: the directory of the app folder relative to the server root, it's recommended to leave as it is.
+* **WOLFF_APP_DIR**: the directory of the app folder.
 
-* **WOLFF_PUBLIC_DIR**: the directory of the public folder relative to the server root, it's recommended to leave as it is.
+* **WOLFF_PUBLIC_DIR**: the directory of the public folder.
+
+* **WOLFF_EXTENSION_DIR**: the directory of the extension folder.
+
+* **WOLFF_CACHE_DIR**: the directory of the cache folder.
+
+_Keep in mind that these paths are relative to the server root._
+
+_It's recommended not to modify these constants._
+
+### General
 
 * **WOLFF_PAGE_TITLE**: the page meta title.
 
