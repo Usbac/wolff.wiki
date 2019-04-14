@@ -87,3 +87,42 @@ Route::redirect('page1', 'page2', 200);
 ```
 
 Will do the same but returning a 200 HTTP response code.
+
+## Methods
+
+The Route class has some useful methods that you can use.
+
+### exists
+
+Returns true if a view exists, false otherwise.
+
+```php
+Route::exists('home');
+//Will return true if the home route exists
+```
+
+### getRoutes
+
+Returns all the available routes.
+
+```php
+Route::getRoutes();
+```
+
+### getRedirects
+
+Returns all the available redirections.
+
+```php
+Route::getRedirects();
+```
+
+### getBlocked
+
+Returns all the blocked routes.
+
+```php
+Route::getBlocked();
+```
+
+_Keep in mind that all these get methods returns an associative array with the results._
