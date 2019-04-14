@@ -18,6 +18,10 @@ The same can be applied to models, views and much more. Using the `modelExists`,
 
 You can get the config constants throught the following functions:
 
+### extensionsEnabled
+
+Returns true if the extensions are enabled, false otherwise
+
 ### cacheEnabled
 
 Returns true if the cache is enabled, false otherwise.
@@ -41,6 +45,14 @@ Returns the app folder path.
 ### getPublicDirectory
 
 Returns the public folder path.
+
+### getExtensionDirectory
+
+Returns the extensions folder path.
+
+### getCacheDirectory
+
+Returns the cache folder path.
 
 ### getPageTitle
 
@@ -102,22 +114,6 @@ $array = array('laravel', 'codeigniter', 'wolff', 'yii');
 printrd($array);
 ```
 
-### extensionsEnabled
-
-Returns true if the extensions are enabled, false otherwise
-
-```php
-extensionsEnabled();
-```
-
-### currentLanguage
-
-Returns the name of the current language being used by the project
-
-```php
-currentLanguage();
-```
-
 ### dumpd
 
 Var dump a variable and then die (for debugging purposes).
@@ -174,3 +170,7 @@ Returns the current client IP.
 getClientIP();
 //In localhost it will return ::1
 ```
+
+### getServerRoot
+
+Returns the server root path (equivalent to $_SERVER['DOCUMENT_ROOT']).
