@@ -22,19 +22,29 @@ A model class must extend from \Core\Model, have its namespace as its route, hav
 
 The index function is called when loading the model.
 
-The models come with its database connection named _db_, the credentials/variables it uses are taken from the `config.php` file, so making a query in the model looks like this:
+The models come with its database connection named _db_, the credentials/variables it uses are taken from the `config.php` file. 
+
+Making a query in the model looks like this:
 
 ```php
 $this->db->run('SELECT * FROM table');
 ```
 
-You can prepare a query passing an array as the second parameter
+You can prepare a query passing an array (or single variable) as the second parameter:
 
 ```php
-$this->db->run('SELECT * FROM users WHERE id = ?', [$id]); 
+$this->db->run('SELECT * FROM users WHERE id = ?', $id); 
 ```
 
-And even export the result to a csv file
+_The methods shown above will return the query result as an associative array._
+
+Get the result as a JSON instead of an array:
+
+```php
+$this->db->runJson('SELECT * FROM table'); 
+```
+
+Export the result to a csv file:
 
 ```php
 $this->db->toCsv('filename', 'SELECT * FROM users'); 
