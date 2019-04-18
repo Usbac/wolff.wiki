@@ -182,3 +182,28 @@ Returns the current url relative to the project root directory.
 getCurrentPage();
 //If the current url is localhost/wolff/homepage it will return 'homepage'.
 ```
+
+# Adding functions to the Standard library
+
+You can add your own functions to the standard library this way.
+
+1. Create a php file with the following structure:
+
+```php
+<?php
+
+namespace {
+    function example() {
+        //Code
+    }
+}
+```
+
+2. Add all the functions you want.
+
+3. After that add the following line to your composer.json file inside the autoload > files array
+
+```
+"system/stdlib/yourfilename.php",
+```
+And you are done, now your functions are available inside all your Wolff project.
