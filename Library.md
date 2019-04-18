@@ -174,3 +174,11 @@ getClientIP();
 ### getServerRoot
 
 Returns the server root path (equivalent to $_SERVER['DOCUMENT_ROOT']).
+
+### getCurrentPage
+Returns the current url relative to the project root directory.
+
+```php
+getCurrentPage();
+//If the current url is localhost/wolff/homepage it will return 'homepage'.
+```
