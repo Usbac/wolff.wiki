@@ -12,6 +12,7 @@ class {filename} {
         'name' => 'The extension name',
         'description' => 'The extension description',
         'version' => 'The extension version',
+        'directory' => 'The directory where this extension will work',
         'author' => 'The extension author'
     );    
 
@@ -27,7 +28,31 @@ Keep in mind that the index method is called when the extension is loaded.
 
 The extension filename must match the class name inside it and the file must be inside the extension folder (it's created automatically if it doesn't exists).
 
-The extension class has access to the library, session, cache and upload classes through `$this`.
+The extension class has access to the load, library, session, cache and upload classes through `$this`.
+
+### Directory
+
+The directory variable in the desc array will define where the extension will work, it works like the Routes system.
+
+Examples:
+```php
+'directory' => 'homepage',
+/* The extension will be executed only when the user access to 
+ * example.com/homepage.
+ */
+
+'directory' => 'homepage/*',
+/* The extension will be executed only when the user access to any homepage sub route like 
+ * example.com/homepage/contact or example.com/homepage/user.
+ */
+
+'directory' => 'homepage/{}',
+/* The extension will be executed only when the user access to the user route followed by a get variable, like
+ * example.com/user/matt, example.com/user/november and others.
+ */
+```
+
+If the directory variable is not set, the extension will work in all of the project routes.
 
 ## Example
 
