@@ -1,6 +1,6 @@
-Beside the custom libraries you can use and create in Wolff, there’s the standard library which is used by Wolff, but you can use it too, it has some helper functions and they are accessible from anywhere inside Wolff.
+Beside the custom libraries you can use and create in Wolff, there’s the standard library which is used by Wolff itself, but you can use it too.
 
-The system library is located in `system/std-library.php`
+These functions are accessible from anywhere inside Wolff just like the native PHP functions.
 
 ## Exists
 
@@ -16,7 +16,7 @@ The same can be applied to models, views and much more. Using the `modelExists`,
 
 ## Config
 
-You can get the config constants throught the following functions:
+You can get the configuration constants through the following functions:
 
 ### extensionsEnabled
 
@@ -61,6 +61,15 @@ Returns the current page title.
 ### getMainPage
 
 Returns the current main page.
+
+### wolffVersion
+
+Returns the current version of Wolff defined in the composer.json file.
+
+```php
+wolffVersion();
+//In this case it should return 0.9.1
+```
 
 _Keep in mind that the paths returned by the config functions are relative to the server root._
 
@@ -132,15 +141,6 @@ $array = array(0, 1, 2, 3, 4);
 arrayFirst($array);
 
 //Returns 0
-```
-
-### wolffVersion
-
-Returns the current version of Wolff defined in the composer.json file.
-
-```php
-wolffVersion();
-//In this case it should return 0.9.1
 ```
 
 ### arrayToCsv
