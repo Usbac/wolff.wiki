@@ -109,7 +109,7 @@ You can write traditional for loops too:
 The same but using variables:
 
 ```php
-{ for i in (0, strlen($text)) }
+{ for i in (0, length|$text) }
     {{$i}}
 {for}
 ```
