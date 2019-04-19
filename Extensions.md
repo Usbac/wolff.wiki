@@ -120,6 +120,7 @@ Array
             [name] => Hello
             [description] => Say hello two times to everyone
             [version] => 1.0.0
+            [directory] => 
             [author] => Usbac
         )
 
