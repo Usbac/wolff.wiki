@@ -183,6 +183,9 @@ getCurrentPage();
 //If the current url is localhost/wolff/homepage it will return 'homepage'.
 ```
 
+### getBenchmark
+Returns the time between the page load start and the current time in seconds as float.
+
 # Adding functions to the Standard library
 
 You can add your own functions to the standard library this way.
