@@ -209,4 +209,7 @@ namespace {
 ```
 "system/stdlib/yourfilename.php",
 ```
+
+4. Remember to run `composer dump-autoload` for the changes to take effect.
+
 And you are done, now your functions are available inside all your Wolff project.
