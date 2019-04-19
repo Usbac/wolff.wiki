@@ -32,7 +32,7 @@ The extension class has access to the load, library, session, cache and upload c
 
 ### Directory
 
-The directory variable in the desc array will define where the extension will work, it works like the Routes system.
+The directory variable in the `desc` array will define where the extension will work, it works like the Routes system.
 
 Examples:
 ```php
@@ -47,12 +47,14 @@ Examples:
  */
 
 'directory' => 'homepage/{}',
-/* The extension will be executed only when the user access to the user route followed by a get variable, like
- * example.com/user/matt, example.com/user/november and others.
+/* The extension will be executed only when the user access to the homepage route followed by a get variable, like
+ * example.com/homepage/2, example.com/homepage/3 and others.
  */
 ```
 
-If the directory variable is not set, the extension will work in all of the project routes.
+If the directory is not set, the extension will work in all of the project routes.
+
+If the directory is set to '/' it will be disabled.
 
 ## Example
 
