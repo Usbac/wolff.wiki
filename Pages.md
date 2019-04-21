@@ -29,35 +29,9 @@ The index function is called when loading the controller.
 
 ### Queries
 
-You can run queries using the DB connection or the query builder [Easql](https://github.com/Usbac/Wolff/wiki/Query-builder).
+You can read about the queries and the database connection in the [Database page](https://github.com/Usbac/Wolff/wiki/Database).
 
-First you need to use the `Core\DB` class, then you can make queries with the `run` method.
-
-```php
-DB::run('SELECT * FROM table');
-```
-
-You can prepare a query passing an array (or single variable) as the second parameter:
-
-```php
-DB::run('SELECT * FROM users WHERE id = ?', $id); 
-```
-
-_The methods shown above will return the query result as an associative array._
-
-Get the result as a JSON instead of an array:
-
-```php
-DB::runJson('SELECT * FROM table'); 
-```
-
-Export the result to a csv file:
-
-```php
-DB::runCsv('filename', 'SELECT * FROM users'); 
-```
-
-Finally, a controller that makes a query should look like this:
+A controller that makes a query should looks like this:
 
 ```php
 namespace Controller;
