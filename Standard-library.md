@@ -97,6 +97,17 @@ strContains('Lorem ipsum dolor sit amet', 'sit');
 //Returns true
 ```
 
+### strRemove
+
+Removes all the ocurrences of a subtring in a string.
+
+The first parameter is the original string, the second is the substring to remove.
+
+```php
+strRemove('Lorem ipsum dolor sit amet', 'sit');
+//Returns 'Lorem ipsum dolor  amet'
+```
+
 ### echod
 
 Echo a variable and then die (for debugging purposes).
@@ -140,6 +151,10 @@ $str = 'Hello world';
 dumpd($str);
 ```
 
+### dumpAll
+
+Var dump all the current variables.
+
 ### arrayFirst
 
 Returns the first element of an array or false if null.
@@ -166,6 +181,8 @@ $array = array(
         'email' => 'jane@example.com'
     ),
 );
+
+The first parameter is the array, the second is the desired file name (without extension).
 
 arrayToCsv($array, 'filename');
 ```
