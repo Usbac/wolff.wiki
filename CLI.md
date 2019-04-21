@@ -1,10 +1,12 @@
 # Wolffie
 
-Wolff has its own CLi application named Wolffie, which can help you to automate process, get information about the current Wolff project and more.
+Wolff has its own CLI application named **Wolffie**, which can help you to automate process, get information about the current Wolff project and more.
 
-To use it just move with your favorite terminal to the cli folder inside your Wolff project directory (like this `cd /xampp/htdocs/wolff/cli`) and then run the following command:
+To use it just move with your favorite terminal to the system folder inside your Wolff project directory (like this `cd /xampp/htdocs/wolff/system`) and then run the following command:
 
-`php run.php`
+```
+php wolffie.php
+```
 
 # Commands
 
@@ -367,4 +369,4 @@ Keep in mind that the version is specified in the composer.json file.
 
 ## E
 
-Close the Wolffie application.
+Calling the `e` function will close the Wolffie application.
