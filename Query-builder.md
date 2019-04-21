@@ -2,6 +2,23 @@ Wolff has its own query builder system which is **Easql**.
 
 This does not fulfill all the existing query operations but it has the most common ones for avoiding things like code repetition.
 
+To use it you must use `\Utilities\Easql`.
+
+Example of a controller using Easql:
+
+```php
+namespace Controller;
+
+use Utilities\Easql;
+
+class Home extends \Core\Controller {
+
+    public function index() {
+        Easql::selectAll('table');
+    }
+}
+```
+
 ## The basics
 
 The following methods do exists in Easql: **select**, **delete**, **inner**, **left**, **right**, **on**, **where**, **order**, **count**, **distinct**.
