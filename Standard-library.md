@@ -187,6 +187,15 @@ Returns the HTTP User Agent information (equivalent to `$_SERVER['HTTP_USER_AGEN
 
 Returns true if the current code is running in a Command Line Interface, false otherwise.
 
+### pathToNamespace
+
+Turns a directory path into a namespace path, it replaces slashes by backslashes.
+
+```php
+pathToNamespace('sub/home');
+//Returns sub\home
+```
+
 ### getServerRoot
 
 Returns the server root path (equivalent to `$_SERVER['DOCUMENT_ROOT']`).
