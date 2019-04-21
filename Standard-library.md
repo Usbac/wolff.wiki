@@ -105,6 +105,14 @@ Echo a variable and then die (for debugging purposes).
 echod('Lorem ipsum dolor sit amet');
 ```
 
+### println
+
+Echo a variable and a new line.
+
+```php
+println('Lorem ipsum dolor sit amet');
+```
+
 ### printr
 
 Print an array in a nice looking way
@@ -171,9 +179,17 @@ getClientIP();
 //In localhost it will return ::1
 ```
 
+### getUserAgent
+
+Returns the HTTP User Agent information (equivalent to `$_SERVER['HTTP_USER_AGENT']`).
+
+### inCLI
+
+Returns true if the current code is running in a Command Line Interface, false otherwise.
+
 ### getServerRoot
 
-Returns the server root path (equivalent to $_SERVER['DOCUMENT_ROOT']).
+Returns the server root path (equivalent to `$_SERVER['DOCUMENT_ROOT']`).
 
 ### getCurrentPage
 Returns the current url relative to the project root directory.
