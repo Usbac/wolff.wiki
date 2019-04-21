@@ -64,7 +64,7 @@ Making a simple API GET route that returns a user information based on its id:
 
 ```php
 Route::api('user/{id}', 200, function () {
-    $user = $this->db->run("SELECT * FROM users WHERE user_id = ?", $_GET['id']);
+    $user = DB::run("SELECT * FROM users WHERE user_id = ?", $_GET['id']);
     echo json_encode($user);
 });
 ```
