@@ -1,6 +1,8 @@
 The extension system of Wolff is simple and useful for some especial or specific tasks.
 What it does is loading every php file inside the extension folder (only if the page doesn't ends in a 404).
 
+The extension folder is in `system/Extensions`.
+
 An extension file must have the following format:
 
 ```php
