@@ -18,7 +18,7 @@ class Home extends \Core\Model {
 }
 ```
 
-A model class must extend from \Core\Model, have its namespace as its route, have a public index function, and the classname must be the same as the filename that contains the class.
+A model class must extend from \Core\Model, have its namespace as its route, have a public index function, and the class name must be the same as the filename that contains the class.
 
 The index function is called when loading the model.
 
@@ -72,7 +72,7 @@ class Home extends \Core\Controller {
 }
 ```
 
-A controller class must extend from \Core\Controller, have its namespace as its route, have a public index function, and the classname must be the same as the filename that contains the class.
+A controller class must extend from \Core\Controller, have its namespace as its route, have a public index function, and the class name must be the same as the filename that contains the class.
 
 The index function is called when loading the controller.
 
@@ -97,9 +97,9 @@ A home.php library should look like this:
 ```php
 namespace Library;
 
-class Home {
+class Home extends \Core\Library {
 
 }
 ```
 
-A library class must have its namespace as its route and the classname must be the same as the filename that contains the class.
+A library class must extend from \Core\Library, have its namespace as its route and the class name must be the same as the filename that contains the class.
