@@ -2,8 +2,6 @@ Wolff has its own query builder system which is **Easql**.
 
 This does not fulfill all the existing query operations but it has the most common ones for avoiding things like code repetition.
 
-Every model has its own easql accessible through `$this->easql`;
-
 ## The basics
 
 The following methods do exists in Easql: **select**, **delete**, **inner**, **left**, **right**, **on**, **where**, **order**, **count**, **distinct**.
@@ -12,7 +10,7 @@ The do method it's the one that makes the query and returns the result as an ass
 Making a SELECT query is quite simple:
 
 ```php
-$this->easql->table('tablename')->select()->do();
+Easql::table('tablename')->select()->do();
 ```
 
 That is the equivalent to this:
@@ -24,9 +22,9 @@ SELECT * FROM tablename;
 You can construct the query part by part instead of using chaining methods.
 
 ```php
-$this->easql->table('tablename');
-$this->easql->select();
-$this->easql->do();
+Easql::table('tablename');
+Easql::select();
+Easql::do();
 ```
 
 ### Do
@@ -40,13 +38,13 @@ The **where**, **on** and **select** methods can take as parameter a string or a
 This both are equal:
 
 ```php
-$this->easql->table('tablename')->select('title, description, category');
+Easql::table('tablename')->select('title, description, category');
 ```
 
 ```php
 $selection = array('title', 'description', 'category');
 
-$this->easql->table('tablename')->select($selection);
+Easql::table('tablename')->select($selection);
 ```
 
 ### Method order
@@ -56,11 +54,11 @@ In most of the cases the order of the methods doesn't affect the query.
 This both are equally valid:
 
 ```php
-$this->easql->table('tablename')->select()->where('1')->do();
+Easql::table('tablename')->select()->where('1')->do();
 ```
 
 ```php
-$this->easql->where('1')->table('tablename')->select()->do();
+Easql::where('1')->table('tablename')->select()->do();
 ```
 
 ## Selections
@@ -68,7 +66,7 @@ $this->easql->where('1')->table('tablename')->select()->do();
 A simple SELECT example:
 
 ```php
-$this->easql->table('tablename')->select('value1, value2')->do();
+Easql::table('tablename')->select('value1, value2')->do();
 ```
 
 If no parameter is pass to the **select** method, it will be the equivalent to the SELECT *.
@@ -76,13 +74,13 @@ If no parameter is pass to the **select** method, it will be the equivalent to t
 A simple `SELECT * FROM tablename`:
 
 ```php
-$this->easql->table('tablename')->select()->do();
+Easql::table('tablename')->select()->do();
 ```
 
 A `SELECT DISTINCT * FROM tablename` is:
 
 ```php
-$this->easql->table('tablename')->select()->distinct()->do();
+Easql::table('tablename')->select()->distinct()->do();
 ```
 
 ### Count
@@ -90,7 +88,7 @@ $this->easql->table('tablename')->select()->distinct()->do();
 You can make a count(*) query quite easily, using the **count** method:
 
 ```php
-$this->easql->table('tablename')->count()->do();
+Easql::table('tablename')->count()->do();
 ```
 
 Is the equivalent to:
@@ -104,7 +102,7 @@ SELECT COUNT(*) FROM tablename;
 A `SELECT * FROM tablename ORDER BY name`:
 
 ```php
-$this->easql->table('tablename')->select()->order('name')->do();
+Easql::table('tablename')->select()->order('name')->do();
 ```
 
 
@@ -113,7 +111,7 @@ $this->easql->table('tablename')->select()->order('name')->do();
 You can do a query with a WHERE statement this way:
 
 ```php
-$this->easql->table('tablename')->select()->where('date = NOW()')->do();
+Easql::table('tablename')->select()->where('date = NOW()')->do();
 ```
 
 That is the same as this:
@@ -130,7 +128,7 @@ The second parameter of a join method is the table abbreviation, it's completely
 This:
 
 ```php
-$this->easql->table('tablename')->select()->inner('secondtable', 'second')->do();
+Easql::table('tablename')->select()->inner('secondtable', 'second')->do();
 ```
 
 Is the equivalent to this:
@@ -143,7 +141,7 @@ A join with ON:
 
 This:
 ```php
-$this->easql->table('tablename')->select()->inner('secondtable', 'second')->on('second.field1 = tablename.field1')->do();
+Easql::table('tablename')->select()->inner('secondtable', 'second')->on('second.field1 = tablename.field1')->do();
 ```
 
 Is the equivalent to this:
@@ -163,7 +161,7 @@ Keep in mind that these methods aren't afected by the variables previously decla
 Will make a `SELECT * FROM tablename` query:
 
 ```php
-$this->easql->selectAll('tablename');
+Easql::selectAll('tablename');
 ```
 
 ### CountAll
@@ -171,7 +169,7 @@ $this->easql->selectAll('tablename');
 Will make a `SELECT COUNT(*) FROM tablename` query:
 
 ```php
-$this->easql->countAll('tablename');
+Easql::countAll('tablename');
 ```
 
 ### DeleteAll
@@ -179,7 +177,7 @@ $this->easql->countAll('tablename');
 Will make a `DELETE FROM tablename` query:
 
 ```php
-$this->easql->deleteAll('tablename');
+Easql::deleteAll('tablename');
 ```
 
 ## Last query
@@ -187,13 +185,13 @@ $this->easql->deleteAll('tablename');
 You can get the last query executed by easql calling `getLastQuery`.
 
 ```php
-$this->easql->getLastQuery();
+Easql::getLastQuery();
 ```
 
 And you can run the last query calling only the `doLastQuery` method: 
 
 ```php
-$this->easql->doLastQuery();
+Easql::doLastQuery();
 ```
 
 
@@ -202,13 +200,13 @@ $this->easql->doLastQuery();
 A `DELETE FROM tablename`:
 
 ```php
-$this->easql->delete('tablename')->do();
+Easql::delete('tablename')->do();
 ```
 
 A DELETE with conditions:
 
 ```php
-$this->easql->delete('tablename')->where('field = 1')->do();
+Easql::delete('tablename')->where('field = 1')->do();
 ```
 
 ## Clear
@@ -216,11 +214,11 @@ $this->easql->delete('tablename')->where('field = 1')->do();
 After you call the **do** method to run a query, all of the easql variables get cleared automatically.
 
 ```php
-$this->easql->order('name');
+Easql::order('name');
 
 //At this point the order value of easql is 'name'
 
-$this->easql->table('tablename')->select()->do();
+Easql::table('tablename')->select()->do();
 
 //At this point the order value of easql is null
 
@@ -231,17 +229,17 @@ But sometimes you can call the **clear** method before making a query to make su
 Calling the easql clear:
 
 ```php
-$this->easql->clear();
+Easql::clear();
 ```
 
 So this:
 
 ```php
-$this->easql->order('name');
+Easql::order('name');
 
-$this->easql->clear();
+Easql::clear();
 
-$this->easql->table('tablename')->select()->do();
+Easql::table('tablename')->select()->do();
 ```
 
 Is the equivalent to this:
