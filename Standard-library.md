@@ -12,7 +12,7 @@ As an example, if you want to know if the subfolder/home controller exists you c
 controllerExists('subfolder/home');
 ```
 
-The same can be applied to models, views and much more. Using the `modelExists`, `functionExists`, `viewExists`, `languageExists` and `libraryExists`.
+The same can be applied to models, views and much more. Using the `functionExists`, `viewExists`, `languageExists` and `libraryExists`.
 
 ## Config
 
@@ -36,7 +36,11 @@ Returns the current language being used by Wolff.
 
 ### getDirectory
 
-Returns the system folder path.
+Returns the project root path.
+
+### getAbsoluteDirectory
+
+Returns the absolute project root path.
 
 ### getAppDirectory
 
@@ -64,14 +68,14 @@ Returns the current main page.
 
 ### wolffVersion
 
-Returns the current version of Wolff defined in the composer.json file.
+Returns the current version of Wolff.
 
 ```php
 wolffVersion();
 //In this case it should return 0.9.1
 ```
 
-_Keep in mind that the paths returned by the config functions are relative to the server root._
+_Keep in mind that the paths returned by the `config.php` functions are relative to the server root._
 
 ## Path
 
@@ -83,7 +87,7 @@ As an example, if you want to know the subfolder/home controller path you can us
 getControllerPath('subfolder/home');
 ```
 
-The same can be applied to models, views and much more. Using the `getModelPath`, `getControllerPath`, `getViewPath`, `getLanguagePath` and `getLibraryPath`.
+The same can be applied to models, views and much more. Using the `getControllerPath`, `getViewPath`, `getLanguagePath` and `getLibraryPath`.
 
 
 ## Others
@@ -106,6 +110,28 @@ The first parameter is the original string, the second is the substring to remov
 ```php
 strRemove('Lorem ipsum dolor sit amet', 'sit');
 //Returns 'Lorem ipsum dolor  amet'
+```
+
+### strAfter
+
+Returns everything after the specified substring.
+
+The first parameter is the original string, the second is the substring that will cut it.
+
+```php
+strAfter('Lorem ipsum dolor sit amet', 'dolor');
+//Returns ' sit amet'
+```
+
+### strBefore
+
+Returns everything before the specified substring.
+
+The first parameter is the original string, the second is the substring that will cut it.
+
+```php
+strAfter('Lorem ipsum dolor sit amet', 'dolor');
+//Returns 'Lorem ipsum '
 ```
 
 ### echod
@@ -182,7 +208,7 @@ $array = array(
     ),
 );
 
-The first parameter is the array, the second is the desired file name (without extension).
+//The first parameter is the array, the second is the desired file name (without extension).
 
 arrayToCsv($array, 'filename');
 ```
@@ -200,6 +226,10 @@ getClientIP();
 
 Returns the HTTP User Agent information (equivalent to `$_SERVER['HTTP_USER_AGENT']`).
 
+### getServerRoot
+
+Returns the server root path (equivalent to `$_SERVER['DOCUMENT_ROOT']`).
+
 ### inCLI
 
 Returns true if the current code is running in a Command Line Interface, false otherwise.
@@ -212,10 +242,6 @@ Turns a directory path into a namespace path, it replaces slashes by backslashes
 pathToNamespace('sub/home');
 //Returns sub\home
 ```
-
-### getServerRoot
-
-Returns the server root path (equivalent to `$_SERVER['DOCUMENT_ROOT']`).
 
 ### getCurrentPage
 Returns the current url relative to the project root directory.
