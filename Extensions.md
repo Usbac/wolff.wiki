@@ -14,7 +14,6 @@ class {filename} {
         'name' => 'The extension name',
         'description' => 'The extension description',
         'version' => 'The extension version',
-        'directory' => 'The directory where this extension will work',
         'author' => 'The extension author'
     );    
 
@@ -30,33 +29,60 @@ Keep in mind that the index method is called when the extension is loaded.
 
 The extension filename must match the class name inside it and the file must be inside the extension folder (it's created automatically if it doesn't exists).
 
-The extension class has access to the load, library, session, cache and upload classes through `$this`.
+The extension class has access to the load, library, session and upload classes through `$this`.
 
-### Directory
+## Adding Extensions
 
-The directory variable in the `desc` array will define where the extension will work, it works like the Routes system.
+The extension system works like the route system.
+
+A file named `Extensions.php` located in the system folder is used to define the extensions and the routes where they will work.
+
+The file structure looks like this:
+
+```php
+namespace System;
+
+use Core\Extension;
+
+/**
+ * Use this file for declaring routes, blocks, redirections and more...
+ */
+
+Extension::before('*', 'example');
+```
+
+Adding an existing extension:
+
+```php
+Extension::before('*', 'sayHi');
+```
+
+The first parameter is the working route, the second one is the extension name.
+
+This will load the sayHi extension in every page before loading them, you can use the `after` method for calling that extension after the page is loaded.
 
 Examples:
+
 ```php
-'directory' => 'homepage',
+Extension::before('homepage', 'sayHi');
 /* The extension will be executed only when the user access to 
  * example.com/homepage.
  */
 
-'directory' => 'homepage/*',
+Extension::before('homepage/*', 'sayHi');
 /* The extension will be executed only when the user access to any homepage sub route like 
  * example.com/homepage/contact or example.com/homepage/user.
  */
 
-'directory' => 'homepage/{}',
-/* The extension will be executed only when the user access to the homepage route followed by a get variable, like
- * example.com/homepage/2, example.com/homepage/3 and others.
+Extension::before('{}', 'sayHi');
+/* The extension will be executed only when the user access to the homepage route 
+ * followed by a get variable, like example.com/homepage/2, example.com/homepage/3 and others.
  */
 ```
 
-If the directory is not set, the extension will work in all of the project routes.
+If the route parameter is set to empty, the extension will be disabled (won't load in any page).
 
-If the directory is set to '/' it will be disabled.
+If the route parameter is set to '*', the extension will work in every page.
 
 ## Example
 
@@ -93,13 +119,13 @@ The extension class has some useful methods.
 Get the extension folder path:
 
 ```php
-$this->extension->getFolder();
+Extension::getFolder();
 ```
 
 Create the extension folder if doesn't exists (it is done automatically anyway):
 
 ```php
-$this->extension->makeFolder();
+Extension::makeFolder();
 ```
 
 ### Extension details
@@ -107,7 +133,7 @@ $this->extension->makeFolder();
 Get all the extensions details:
 
 ```php
-$this->extension->get();
+Extension::get();
 ```
 
 It will return an array with the name, description, version and author of every extension.
@@ -122,15 +148,14 @@ Array
             [name] => Hello
             [description] => Say hello two times to everyone
             [version] => 1.0.0
-            [directory] => 
             [author] => Usbac
         )
 
 )
 ```
 
-You can also pass a extension name as parameter and it will return only the information of the specified extension:
+You can also pass an extension name as parameter and it will return only the information of the specified extension:
 
 ```php
-$this->extension->get('sayHello');
+Extension::get('sayHello');
 ```
