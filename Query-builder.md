@@ -199,16 +199,16 @@ Easql::deleteAll('tablename');
 
 ## Last query
 
-You can get the last query executed by easql calling `getLastQuery`.
+You can get the last query executed by easql calling `getLastSQL`.
 
 ```php
-Easql::getLastQuery();
+Easql::getLastSQL();
 ```
 
-And you can run the last query calling only the `doLastQuery` method: 
+And you can run the last query calling only the `doLastSQL` method: 
 
 ```php
-Easql::doLastQuery();
+Easql::doLastSQL();
 ```
 
 
