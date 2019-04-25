@@ -10,11 +10,11 @@ So, the following route:
 
 _blog/post/sayHi_
 
-Will call the sayHi function in the post controller class if it exists.
+Will call the `sayHi` function in the post controller class if it exists.
 
 ## Add
 
-Routes can also be managed in a cleaner/modern way. In the `system/routes.php` file you can define routes, its parameters and what to do.
+Routes can also be managed in a cleaner and modern way. In the `system/routes.php` file you can define routes, its parameters and what to do.
 
 The first parameter is the desired route, the second is the function that will be executed when accessing to the route.
 
@@ -26,7 +26,7 @@ Route::add('main_page', function() {
 });
 ```
 
-It will load the home controller when accessing to example.com/main_page, obviously you can add more stuff to the function.
+It will load the home controller when accessing to _example.com/main_page_, obviously you can add more stuff to the function.
 
 The following block of code:
 
@@ -36,7 +36,17 @@ Route::add('main_page/hi', function() {
 });
 ```
 
-Will load the sayHi function in the home controller when accessing to example.com/main_page/hi
+Will load the sayHi function in the home controller when accessing to _example.com/main_page/hi_
+
+### Load a controller directly
+
+You can load a controller in a easier way if you pass a string as the second parameter. It'll be taken as the name of the controller which will be loaded.
+
+```php
+Route::add('main_page', 'home');
+```
+
+It will load the home controller when accessing to _example.com/main_page_.
 
 ## Add with parameters
 
@@ -79,7 +89,7 @@ The following block of code
 Route::block('main_page');
 ```
 
-Will block the access to example.com/main_page only
+Will block the access to _example.com/main_page_ only
 
 ## Block recursively
 
