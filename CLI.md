@@ -5,7 +5,7 @@ Wolff has its own CLI application named **Wolffie**, which can help you to autom
 To use it just move with your favorite terminal to the system folder inside your Wolff project directory (like this `cd /xampp/htdocs/wolff/system`) and then run the following command:
 
 ```
-php wolffie.php
+php wolffie
 ```
 
 # Commands
