@@ -34,6 +34,10 @@ _It's recommended not to modify these constants._
 
 ### General
 
+* **WOLFF_VERSION**: the current version of Wolff.
+
+* **WOLFF_START**: the start time of the page load, used for the benchmark function.
+
 * **WOLFF_PAGE_TITLE**: the page meta title.
 
 * **WOLFF_MAIN_PAGE**: the site's home page.
