@@ -2,11 +2,13 @@
 
 Wolff has its own CLI application named **Wolffie**, which can help you to automate process, get information about the current Wolff project and more.
 
-To use it just move with your favorite terminal to the system folder inside your Wolff project directory (like this `cd /xampp/htdocs/wolff/system`) and then run the following command:
+To use it just move with your favorite terminal to your Wolff project directory (like this `cd /xampp/htdocs/wolff`) and then write the following command:
 
 ```
 php wolffie
 ```
+
+Followeb by one of the commands explained here.
 
 # Commands
 
@@ -20,7 +22,7 @@ To call it just write `ls` followed by the element.
 
 Example:
 ```
-ls controllers
+php wolffie ls controllers
 ```
 
 That will show you a list of all the controllers.
@@ -49,7 +51,7 @@ You can create multiple elements in a fast way using the `mk` function.
 Creating a new controller:
 
 ```
-mk controller homepage
+php wolffie mk controller homepage
 ```
 
 That will create a homepage.php file inside the app/controller folder with the following code inside:
@@ -71,51 +73,17 @@ class homepage extends \System\Controller {
 If you specify a path like this:
 
 ```
-mk controller sub/homepage
+php wolffie mk controller sub/homepage
 ```
 
 And the sub folder doesn't exist, it will be created automatically.
-
-
-### Model
-
-Creating a new model:
-
-```
-mk model homepage
-```
-
-That will create a homepage.php file inside the app/model folder with the following code inside:
-
-```php
-<?php 
-
-namespace Model; 
-
-class homepage extends \System\Model { 
-
-    public function index() { 
-        //Code
-    } 
-
-} 
-```
-
-If you specify a path like this:
-
-```
-mk model sub/homepage
-```
-
-And the sub folder doesn't exist, it will be created automatically.
-
 
 ### View
 
 Creating a new view:
 
 ```
-mk view homepage
+php wolffie mk view homepage
 ```
 
 That will create a homepage.php file inside the app/view folder with the following code inside:
@@ -139,7 +107,7 @@ That will create a homepage.php file inside the app/view folder with the followi
 If you specify a path like this:
 
 ```
-mk view sub/homepage
+php wolffie mk view sub/homepage
 ```
 
 And the sub folder doesn't exist, it will be created automatically.
@@ -150,7 +118,7 @@ And the sub folder doesn't exist, it will be created automatically.
 Creating a new library:
 
 ```
-mk library homepage
+php wolffie mk library homepage
 ```
 
 That will create a homepage.php file inside the app/library folder with the following code inside:
@@ -160,7 +128,8 @@ That will create a homepage.php file inside the app/library folder with the foll
 
 namespace Library; 
 
-class homepage { 
+class homepage 
+{ 
 
     public function index() { 
         //Code
@@ -172,7 +141,7 @@ class homepage {
 If you specify a path like this:
 
 ```
-mk library sub/homepage
+php wolffie mk library sub/homepage
 ```
 
 And the sub folder doesn't exist, it will be created automatically.
@@ -183,7 +152,7 @@ And the sub folder doesn't exist, it will be created automatically.
 Creating a new extension:
 
 ```
-mk extension homepage
+php wolffie mk extension homepage
 ```
 
 After running the previous command, you will be asked to enter the extension name, description, version and author.
@@ -195,7 +164,8 @@ That will create a homepage.php file inside the extension folder with the follow
 
 namespace Extension;
 
-class {classname} {
+class {classname} 
+{
 
     public $desc = array(
         'name'        => '{name}',
@@ -219,7 +189,7 @@ The text inside brackets will be obviously replaced with the data you introduced
 Creating a new page:
 
 ```
-mk page homepage
+php wolffie mk page homepage
 ```
 
 That will create a controller, model and view for the homepage automatically.
@@ -230,7 +200,7 @@ That will create a controller, model and view for the homepage automatically.
 Creating a new language:
 
 ```
-mk language spanish
+php wolffie mk language spanish
 ```
 
 That will create the spanish folder inside the app/language folder.
@@ -241,7 +211,7 @@ That will create the spanish folder inside the app/language folder.
 Creating a route
 
 ```
-mk route page homepage
+php wolffie mk route page homepage
 ```
 
 The first parameter after route is the desired route, the second is the controller which will be loaded.
@@ -260,7 +230,7 @@ Route::add("page", function() {
 Creating a block for a route
 
 ```
-mk block homepage
+php wolffie mk block homepage
 ```
 
 That will add the following code to the Routes.php file inside the system folder:
@@ -277,7 +247,7 @@ The first parameter after route is the desired route to block.
 Creating a redirection for a route
 
 ```
-mk redirect original homepage
+php wolffie mk redirect original homepage
 ```
 
 That will add the following code to the Routes.php file inside the system folder:
@@ -291,7 +261,7 @@ The first parameter after route is the origin route, the second is the destiny.
 You can pass an optional third parameter which will be the HTTP response code like this:
 
 ```
-mk redirect original homepage 200
+php wolffie mk redirect original homepage 200
 ```
 
 ### IP
@@ -299,7 +269,7 @@ mk redirect original homepage 200
 Adding an IP to the maintenance mode white list:
 
 ```
-mk ip 192.168.0.1
+php wolffie mk ip 192.168.0.1
 ```
 
 ## Delete
@@ -309,7 +279,7 @@ You can delete elements using the `rm` function followed by the element type and
 Example, deleting the homepage controller
 
 ```
-rm controller homepage
+php wolffie rm controller homepage
 ```
 
 That will delete the homepage.php file in the app/controller folder.
@@ -321,7 +291,7 @@ When deleting a view, the file extension must be specified, since a view can be 
 Example deleting the homepage view
 
 ```
-rm view homepage.html
+php wolffie rm view homepage.html
 ```
 
 
@@ -331,7 +301,7 @@ This will export the indicated query in a .csv file.
 
 Example:
 ```php
-export SELECT * FROM tablename WHERE 1
+php wolffie export "SELECT * FROM tablename"
 ```
 
 That will export all the content of the table named tablename in a .csv file and will put it inside the _cli_ folder.
@@ -344,7 +314,7 @@ You can change the constants defined in the config.php file using the set functi
 Easy example changing the language to spanish:
 
 ```
-set language 'spanish'
+php wolffie set wolff_language 'spanish'
 ```
 
 That will replace the line where the language is defined with this:
@@ -359,14 +329,24 @@ Keep in mind that when calling the set function, the constant name doesn't need 
 
 The help function will give you information about the available functions in Wolffie, it's something like this wiki page.
 
+```
+php wolffie help
+```
+
 You can write help followed by one of the general commands explained here to read information about that command.
+
+Example:
+
+```
+php wolffie help ls
+```
 
 ## Version
 
 Calling the `version` function, will give you the current Wolff version.
 
+```
+php wolffie version
+```
+
 Keep in mind that the version is specified in the composer.json file.
-
-## E
-
-Calling the `e` function will close the Wolffie application.
