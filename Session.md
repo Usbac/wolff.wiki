@@ -14,6 +14,12 @@ Getting a session variable:
 $this->session->get($name);
 ```
 
+Check if a session variable exists:
+
+```php
+$this->session->has($name);
+```
+
 Deleting a session variable:
 
 ```php
