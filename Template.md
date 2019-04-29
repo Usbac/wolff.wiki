@@ -4,6 +4,8 @@ It only works in the views and is completely optional, so you can write normal P
 
 ## Variables
 
+### Load 
+
 When loading a view from a controller, you can pass as parameter an associative array with data in it:
 
 ```php
@@ -11,15 +13,25 @@ $data['message'] = 'Hello world';
 $this->load->view('page', $data);
 ```
 
- then in the view you can print the variables that are in that array using the brackets tag, this way:
+### Display
+
+ Then in the view you can print the variables that are in that array using the brackets tag, this way:
 ```php
-{{$message}}
+{{ $message }}
 ```
 
-This will print the 'message' key in the data array, is the equivalent to:
+This will print the 'message' key in the data array, keep in mind that the content will be automatically escaped for your safety. 
+
+If you don't want your data to be escaped use the following tags:
 
 ```php
-<?php echo $data[´message´]; ?>
+{! $message !}
+```
+
+That is the equivalent to:
+
+```php
+<?php echo $data['message']; ?>
 ```
 
 All the variables in the data array are accessible from the view without needing to refer to the data array. This `$variable` is the equivalent to this `$data['variable']`.
@@ -140,7 +152,6 @@ This are the available functions and their PHP equivalent:
 | Template    | PHP Function     | Description                                    |
 | ------------|----------------- |------------------------------------------------|
 | e           | htmlspecialchars<br>strip_tags | perfect for avoiding xss         |
-| especial    | htmlspecialchars | converts predefined characters to HTML entities|
 | upper       | strtoupper       | all text to uppercase                          |
 | lower       | strtolower       | all text to lowercase                          |
 | upperf      | ucfirst          | first letter to uppercase                      |
@@ -166,3 +177,19 @@ Example:
 ```
 
 That will put all the header.php content inside the div tags.
+
+## Extending the template
+
+You can extend the template engine and make your own tags or rules using regular expressions and the `custom` function.
+
+The custom content must be defined in the `system/Templates.php` file.
+
+The custom function takes a closure, which must take a parameter that is suposed to be the view content and finally it must return it.
+
+```php
+Template::custom(function ($content) {
+    return preg_replace('/\!\!(.*?)\!\!/', '<?php echo "message: $1" ?>', $content);
+});
+```
+
+Now the following tags in the views `!! $str !!` will be replaced by `<?php echo "message: $str" ?>`.
