@@ -251,6 +251,15 @@ getCurrentPage();
 //If the current url is localhost/wolff/homepage it will return 'homepage'.
 ```
 
+
+### getPureCurrentPage
+Returns the complete current url without parameters.
+
+```php
+getCurrentPage();
+//If the current url is http://example.com/homepage?id=2 it will return 'http://example.com/homepage'.
+```
+
 ### getBenchmark
 Returns the time between the page load start and the current time in seconds as float.
 
