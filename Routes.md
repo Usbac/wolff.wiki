@@ -16,7 +16,7 @@ Will call the `sayHi` function in the post controller class if it exists.
 
 Routes can also be managed in a cleaner and modern way. In the `system/routes.php` file you can define routes, its parameters and what to do.
 
-The first parameter is the desired route, the second is the function that will be executed when accessing to the route.
+The first parameter is the desired route, the second is the function that will be executed when accessing to the route, the third and optional parameter is the HTTP return code.
 
 The following block of code can be added to `system/routes.php`
 
@@ -24,6 +24,14 @@ The following block of code can be added to `system/routes.php`
 Route::add('main_page', function() {
 	$this->load->controller('home');
 });
+```
+
+The same route but with a HTTP 301 response code:
+
+```php
+Route::add('main_page', function() {
+	$this->load->controller('home');
+}, 301);
 ```
 
 It will load the home controller when accessing to _example.com/main_page_, obviously you can add more stuff to the function.
@@ -66,15 +74,15 @@ Will take the second part of the route as a get variable which you can get from 
 
 You can define API routes with the api function.
 
-It is the same than the `add` function with the difference that this will set the header Content-Type to application/json, and you must define a return code for it.
+It is the same than the `add` function with the difference that this will set the header Content-Type to application/json.
 
-The first parameter is the desired route, the second is the HTTP response code, the third is the function that will be executed when accessing to the route.
+The first parameter is the desired route, the second is the function that will be executed when accessing to the route, the third is the HTTP response code.
 
 Making a simple API GET route that returns a user information based on its id:
 
 ```php
-Route::api('user/{id}', 200, function () {
-    $user = DB::run("SELECT * FROM users WHERE user_id = ?", $_GET['id']);
+Route::api('user/{id}', function () {
+    $user = DB::run("SELECT * FROM users WHERE user_id = ?", Request::get('id'));
     echo json_encode($user);
 });
 ```
