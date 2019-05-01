@@ -42,8 +42,28 @@ _The first parameter is the desired file name (without extension), the second pa
 
 ### Last inserted ID
 
-You can get the last inserted ID in the database with getLastId:
+You can get the last inserted ID in the database with `getLastId`:
 
 ```php
 DB::getLastId();
+```
+
+### Last Query
+
+You can get the last query executed with `getLastSql`:
+
+```php
+DB::getLastSql();
+```
+
+And you can get its arguments with `getLastArgs`:
+
+```php
+DB::getLastArgs();
+```
+
+Finally you can re run the last query:
+
+```php
+DB::runLastSql();
 ```
