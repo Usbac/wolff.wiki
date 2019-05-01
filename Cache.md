@@ -1,6 +1,8 @@
 The views use by default a cache system.
 
-When loading a view, a file titled tmp_{fileDirectory}.php will be created in the cache folder if it doesn't exists already, so the view will be loader from that file and any change made to the original file will not be displayed until the cache file expires or is deleted manually.
+When loading a view, a file titled `tmp_{fileDirectory}.php` will be created in the cache folder if it doesn't exists already.
+
+So the view will be loader from that file and any change made to the original file will not be displayed until the cache file expires or is deleted manually.
 
 You can perfectly refresh the cache deleting the cache folder content.
 
@@ -12,30 +14,16 @@ $this->load->view('home', $data, false);
 
 This will force that view to don't use the cache system, keep in mind that the loading time could increase due to this.
 
+The default life time for a cache file is One week, it is specified as a constant in the `system/Core/Cache.php` file, you can change it if you want.
+
 ## Methods
-
-### Remember
-
-You can specify a life time (in minutes) to a view cache.
-
-After that life time ends, the cache will be deleted automatically.
-
-Example:
-
-```php
-$this->cache->remember('home', 60);
-```
-
-That will set the life time of the home cache to 60 minutes.
-
-Keep in mind that if a view doesn't have a life time specified, it will use the default life time of the cache class, which is 24 hours.
 
 ### Create folder
 
 You can manually create the cache folder if it doesn't exists, using the `createFolder` method.
 
 ```php
-$this->cache->createFolder();
+Cache::createFolder();
 ```
 
 ### Exists
@@ -43,7 +31,7 @@ $this->cache->createFolder();
 If you want to know if a cache file already exists for a view you can use the `exists` method.
 
 ```php
-$this->cache->exists('home');
+Cache::exists('home');
 ```
 
 That will return true if the home cache file exists, false otherwise.
@@ -53,19 +41,28 @@ That will return true if the home cache file exists, false otherwise.
 You can delete a cache file using the `clear` method.
 
 ```php
-$this->cache->clear('home');
+Cache::clear('home');
 ```
 
 That will delete the home cache file.
 
-If no parameter is pass to the clear method, it will clear all the cache.
+If no parameter is passed to the method, it will clear all the cache.
 
 ### Expired
 
 You can see if a cache has expired using the `expired` method.
 
 ```php
-$this->cache->expired('home');
+Cache::expired('home');
 ```
 
 This will return true if the home cache file has expired.
+
+### Get Filename
+
+Returns the cache format name applied over the specified file name.
+
+```php
+Cache::getFilename('home');
+//Will return tmp_home.php
+```
