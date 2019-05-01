@@ -36,6 +36,22 @@ That is the equivalent to:
 
 All the variables in the data array are accessible from the view without needing to refer to the data array. This `$variable` is the equivalent to this `$data['variable']`.
 
+## Comments
+
+The template system have an advantage over the common comments and that is that the comments of the template system aren't included in the final HTML returned to the user.
+
+```html
+{# This is a simple comment #}
+```
+
+You can do multiline comments too.
+
+```html
+{# This is a 
+multiline
+comment #}
+```
+
 ## Tags
 
 In Wolff you can use the replacement of the old php tags, which are `{%` for `<?php` and `%}` for `?>`.
@@ -130,7 +146,7 @@ The same but using variables:
 
 The template system of Wolff has some abbreviated functions to make the code cleaner.
 
-To use a function only write its' name followed by a vertical bar and then the variable, all inside the print tags. 
+To use a function only write its' name followed by a vertical bar and then the variable. 
 Like this:
 
 ```php
@@ -185,6 +201,8 @@ You can extend the template engine and make your own tags or rules using regular
 The custom content must be defined in the `system/Templates.php` file.
 
 The custom function takes a closure, which must take a parameter that is suposed to be the view content and finally it must return it.
+
+If you add the following code to the `system/Templates.php` file:
 
 ```php
 Template::custom(function ($content) {
