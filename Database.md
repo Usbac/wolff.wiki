@@ -14,7 +14,7 @@ DB::run('SELECT * FROM table');
 
 ### Prepared queries
 
-You can prepare a query passing an array (or single variable) as the second parameter:
+You can prepare a query passing an array (or single variable) as the second parameter.
 
 ```php
 DB::run('SELECT * FROM users WHERE id = ?', $id); 
@@ -24,7 +24,7 @@ _The methods shown above will return the query result as an associative array._
 
 ### Run JSON
 
-Get the result as a JSON instead of an array:
+Get the result as a JSON instead of an array.
 
 ```php
 DB::runJson('SELECT * FROM table'); 
@@ -32,7 +32,7 @@ DB::runJson('SELECT * FROM table');
 
 ### Run CSV
 
-Export the result to a csv file:
+Export the result to a csv file.
 
 ```php
 DB::runCsv('filename', 'SELECT * FROM users'); 
@@ -42,7 +42,7 @@ _The first parameter is the desired file name (without extension), the second pa
 
 ### Last inserted ID
 
-You can get the last inserted ID in the database with `getLastId`:
+You can get the last inserted ID in the database with `getLastId`.
 
 ```php
 DB::getLastId();
@@ -50,13 +50,13 @@ DB::getLastId();
 
 ### Last Query
 
-You can get the last query executed with `getLastSql`:
+You can get the last query executed with `getLastSql`.
 
 ```php
 DB::getLastSql();
 ```
 
-And you can get its arguments with `getLastArgs`:
+And you can get its arguments with `getLastArgs`.
 
 ```php
 DB::getLastArgs();
@@ -66,4 +66,112 @@ Finally you can re run the last query:
 
 ```php
 DB::runLastSql();
+```
+
+### Table exists
+
+Returns true if the specified table exists, false otherwise.
+
+```php
+DB::tableExists('users');
+```
+
+### Column exists
+
+Returns true if the specified column exists, false otherwise.
+
+```php
+DB::columnExists('users', 'user_id');
+```
+
+The first parameter is the table where the column is, the second is the column name.
+
+### Get schema
+
+Returns the complete database schema 
+
+```php
+DB::getSchema();
+```
+
+Example result:
+```php
+Array
+(
+    //Table category
+    [category] => Array
+        (
+            [0] => Array
+                (
+                    [Field] => category_id
+                    [Type] => int(11)
+                    [Null] => NO
+                    [Key] => PRI
+                    [Default] => 
+                    [Extra] => auto_increment
+                )
+
+            [1] => Array
+                (
+                    [Field] => name
+                    [Type] => varchar(155)
+                    [Null] => NO
+                    [Key] => 
+                    [Default] => 
+                    [Extra] => 
+                )
+        )
+
+    //Table portfolio
+    [portfolio] => Array
+        (
+            [0] => Array
+                (
+                    [Field] => portfolio_id
+                    [Type] => int(11)
+                    [Null] => NO
+                    [Key] => PRI
+                    [Default] => 
+                    [Extra] => auto_increment
+                )
+
+            [1] => Array
+                (
+                    [Field] => title
+                    [Type] => varchar(150)
+                    [Null] => NO
+                    [Key] => 
+                    [Default] => 
+                    [Extra] => 
+                )
+
+            [2] => Array
+                (
+                    [Field] => description
+                    [Type] => varchar(255)
+                    [Null] => NO
+                    [Key] => 
+                    [Default] => 
+                    [Extra] => 
+                )
+
+            [3] => Array
+                (
+                    [Field] => category_id
+                    [Type] => int(11)
+                    [Null] => NO
+                    [Key] => MUL
+                    [Default] => 
+                    [Extra] => 
+                )
+        )
+)
+```
+
+### Get table
+
+Returns the schema of the specified table.
+
+```php
+DB::getTable('user');
 ```
