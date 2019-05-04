@@ -1,4 +1,4 @@
-Wolff uses the constants defined in the `config.php` file.
+Wolff uses the constants defined in the `system/config.php` file.
 
 You can access to these constants calling some functions from the [standard library](https://github.com/Usbac/Wolff/wiki/Library) too.
 
