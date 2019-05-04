@@ -35,7 +35,7 @@ The extension class has access to the load, library, session and upload classes 
 
 The extension system works like the route system.
 
-A file named `Extensions.php` located in the system folder is used to define the extensions and the routes where they will work.
+A file named `Extensions.php` located in the `system/Definitions` folder is used to define the extensions and the routes where they will work.
 
 The file structure looks like this:
 
