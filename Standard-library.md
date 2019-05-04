@@ -92,48 +92,6 @@ The same can be applied to models, views and much more. Using the `getController
 
 ## Others
 
-### strContains
-
-Returns true if a string contains a substring.
-
-```php
-strContains('Lorem ipsum dolor sit amet', 'sit');
-//Returns true
-```
-
-### strRemove
-
-Removes all the ocurrences of a subtring in a string.
-
-The first parameter is the original string, the second is the substring to remove.
-
-```php
-strRemove('Lorem ipsum dolor sit amet', 'sit');
-//Returns 'Lorem ipsum dolor  amet'
-```
-
-### strAfter
-
-Returns everything after the specified substring.
-
-The first parameter is the original string, the second is the substring that will cut it.
-
-```php
-strAfter('Lorem ipsum dolor sit amet', 'dolor');
-//Returns ' sit amet'
-```
-
-### strBefore
-
-Returns everything before the specified substring.
-
-The first parameter is the original string, the second is the substring that will cut it.
-
-```php
-strAfter('Lorem ipsum dolor sit amet', 'dolor');
-//Returns 'Lorem ipsum '
-```
-
 ### echod
 
 Echo a variable and then die (for debugging purposes).
@@ -250,7 +208,6 @@ Returns the current url relative to the project root directory.
 getCurrentPage();
 //If the current url is localhost/wolff/homepage it will return 'homepage'.
 ```
-
 
 ### getPureCurrentPage
 Returns the complete current url without parameters.
