@@ -14,11 +14,11 @@ Will call the `sayHi` function in the post controller class if it exists.
 
 ## Add
 
-Routes can also be managed in a cleaner and modern way. In the `system/routes.php` file you can define routes, its parameters and what to do.
+Routes can also be managed in a cleaner and modern way. In the `system/Definitions/Routes.php` file you can define routes, its parameters and what to do.
 
 The first parameter is the desired route, the second is the function that will be executed when accessing to the route, the third and optional parameter is the HTTP return code.
 
-The following block of code can be added to `system/routes.php`
+The following block of code can be added to `Routes.php`:
 
 ```php
 Route::add('main_page', function() {
