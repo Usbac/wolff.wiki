@@ -72,6 +72,14 @@ You can do this:
 {% endfor %}
 ```
 
+Or even better use the complete syntax of the template:
+
+```php
+{ for $array as $key => $value }
+    // code
+{ foreach }
+```
+
 ## Conditionals
 
 To write conditional statements, put your variable/condition before an interrogation symbol, all of this inside brackets. 
