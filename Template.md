@@ -206,7 +206,7 @@ That will put all the header.php content inside the div tags.
 
 You can extend the template engine and make your own tags or rules using regular expressions and the `custom` function.
 
-The custom content must be defined in the `system/Templates.php` file.
+The custom content must be defined in the `system/Definitions/Templates.php` file.
 
 The custom function takes a closure, which must take a parameter that is suposed to be the view content and finally it must return it.
 
