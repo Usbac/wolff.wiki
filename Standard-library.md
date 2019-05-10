@@ -18,18 +18,6 @@ The same can be applied to models, views and much more. Using the `functionExist
 
 You can get the configuration constants through the following functions:
 
-### extensionsEnabled
-
-Returns true if the extensions are enabled, false otherwise
-
-### cacheEnabled
-
-Returns true if the cache is enabled, false otherwise.
-
-### maintenanceEnabled
-
-Returns true if the maintenance mode is enabled, false otherwise.
-
 ### getLanguage
 
 Returns the current language being used by Wolff.
@@ -139,17 +127,6 @@ dumpd($str);
 
 Var dump all the current variables.
 
-### arrayFirst
-
-Returns the first element of an array or false if null.
-
-```php
-$array = array(0, 1, 2, 3, 4);
-arrayFirst($array);
-
-//Returns 0
-```
-
 ### arrayToCsv
 
 Convert an array result into a csv file and then downloads it.
@@ -191,15 +168,6 @@ Returns the server root path (equivalent to `$_SERVER['DOCUMENT_ROOT']`).
 ### inCLI
 
 Returns true if the current code is running in a Command Line Interface, false otherwise.
-
-### pathToNamespace
-
-Turns a directory path into a namespace path, it replaces slashes by backslashes.
-
-```php
-pathToNamespace('sub/home');
-//Returns sub\home
-```
 
 ### getCurrentPage
 Returns the current url relative to the project root directory.
