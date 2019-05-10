@@ -2,7 +2,9 @@ Wolff uses the constants defined in the `system/config.php` file.
 
 You can access to these constants calling some functions from the [standard library](https://github.com/Usbac/Wolff/wiki/Library) too.
 
-The `config.php` file has the following options:
+The `config.php` file has the following definitions:
+
+* **WOLFF_DEVELOPMENT**: the development status, true if the project is in an development environment, false otherwise (in a development environment all the errors will be displayed).
 
 ### Server
 
