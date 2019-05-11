@@ -80,10 +80,10 @@ Check if a session variable exists:
 $this->session->has('name');
 ```
 
-Deleting a session variable:
+Unset a session variable:
 
 ```php
-$this->session->delete('name');
+$this->session->unset('name');
 ```
 
 Getting variable time (in seconds):
