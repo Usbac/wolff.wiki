@@ -19,7 +19,7 @@ Exactly the same can be applied with the `sanitizeEmail`, `sanitizeInt`, `saniti
 
 ## Others
 
-### Contains
+### contains
 
 Returns true if a string contains a substring.
 
@@ -27,6 +27,48 @@ Returns true if a string contains a substring.
 Str::contains('Lorem ipsum dolor sit amet', 'sit');
 //Returns true
 ```
+
+### limit
+
+Returns a truncated string with the specified length.
+
+```php
+Str::limit('Lorem ipsum dolor sit amet', '4');
+//Returns 'Lore'
+```
+
+### unShift
+
+Adds the given value at the start of the string and returns it.
+
+```php
+Str::unShift('psum dolor sit amet', 'Lorem i');
+//Returns 'Lorem ipsum dolor sit amet'
+```
+
+### concat
+
+Returns all the given strings concatenated into one.
+
+```php
+Str::concat('Lorem ', 'ipsum ', 'dolor');
+//Returns 'Lorem ipsum dolor'
+```
+
+### toString
+
+Returns the given value as a string.
+
+```php
+Str::toString(true);
+//Returns 'true'
+```
+
+Booleans will be converted to a 'true' or 'false' string.
+
+Arrays will be imploded to a normal string.
+
+Numeric values will be converted to a string using the `strval` function.
 
 ### startsWith
 
@@ -46,7 +88,7 @@ Str::endsWith('Lorem ipsum dolor sit amet', 'amet');
 //Returns true
 ```
 
-### Remove
+### remove
 
 Removes all the ocurrences of a subtring in a string.
 
@@ -57,7 +99,7 @@ Str::remove('Lorem ipsum dolor sit amet', 'sit');
 //Returns 'Lorem ipsum dolor  amet'
 ```
 
-### After
+### after
 
 Returns everything after the specified substring.
 
@@ -68,7 +110,7 @@ Str::after('Lorem ipsum dolor sit amet', 'dolor');
 //Returns ' sit amet'
 ```
 
-### Before
+### before
 
 Returns everything before the specified substring.
 
