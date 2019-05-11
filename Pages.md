@@ -27,7 +27,7 @@ A controller class must extend from \Core\Controller, have its namespace as its 
 
 The index function is called when loading the controller.
 
-### Queries
+### Database
 
 You can read about the queries and the database connection in the [Database page](https://github.com/Usbac/Wolff/wiki/Database).
 
@@ -57,19 +57,3 @@ $data['title'] = 'Wolff';
 $data['message'] = 'Hello world';
 $data['album'] = 'Sleep Well Beast';
 ```
-
-## Library
-
-The libraries filese should be in the app/libraries folder with its name in lowercase and with php extension.
-
-A home.php library should look like this:
-
-```php
-namespace Library;
-
-class Home extends \Core\Library {
-
-}
-```
-
-A library class must extend from \Core\Library, have its namespace as its route and the class name must be the same as the filename that contains the class.
