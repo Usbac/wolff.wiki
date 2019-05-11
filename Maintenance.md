@@ -8,7 +8,7 @@ When under maintenance, a default `_maintenance.php` controller will be called i
 
 A white list file is the one that defines which IP address will still have access to the page content when it's under maintenance.
 
-It should be located under the same directory as the Maintenance class (under System/Utilities) and should be named `maintenance_whitelist.txt`.
+It should be located under the `system/definitions` directory and should be named `maintenance_whitelist.txt`.
 
 You can create it in a fast way calling the `createFile` method:
 
