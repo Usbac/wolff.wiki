@@ -1,7 +1,7 @@
 
 ## Welcome to the Wolff wiki!
 
-Wolff is a ridiculously small and lightweight PHP framework which follows the MVC pattern while having useful functions and utilities.
+Wolff is a ridiculously small and lightweight PHP framework with useful functions and utilities.
 
 ## Features:
 
