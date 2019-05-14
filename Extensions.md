@@ -1,7 +1,7 @@
 The extension system of Wolff is simple and useful for some especial or specific tasks.
 What it does is loading every php file inside the extension folder (only if the page doesn't ends in a 404).
 
-The extension folder is in `system/Extensions`.
+The extension folder should be in `app/extensions`.
 
 An extension file must have the following format:
 
@@ -74,7 +74,7 @@ Extension::before('homepage/*', 'sayHi');
  * example.com/homepage/contact or example.com/homepage/user.
  */
 
-Extension::before('{}', 'sayHi');
+Extension::before('homepage/{}', 'sayHi');
 /* The extension will be executed only when the user access to the homepage route 
  * followed by a get variable, like example.com/homepage/2, example.com/homepage/3 and others.
  */
