@@ -28,6 +28,24 @@ Str::contains('Lorem ipsum dolor sit amet', 'sit');
 //Returns true
 ```
 
+### interpolate
+
+Returns a string with its placeholders replaced by context values.
+
+```php
+$values = array(
+    'first' => 'john',
+    'last'  => 'doe'
+);
+
+Str::interpolate('Your firstname is {first} and your lastname is {last}', $values);
+
+//Returns 'Your firstname is john and your lastname is doe'.
+```
+
+The first parameter is the string, the second one is the array with the placeholders values.
+The placeholders in the string should have this {key} format.
+
 ### limit
 
 Returns a truncated string with the specified length.
