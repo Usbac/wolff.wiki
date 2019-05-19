@@ -173,5 +173,61 @@ Array
 Returns the schema of the specified table.
 
 ```php
-DB::getTable('user');
+DB::getTableSchema('user');
 ```
+
+## Fast methods
+
+The DB class has some fast methods you can use
+
+### Select All
+
+Will return the result of a `SELECT * FROM` query.
+```php
+DB::selectAll('users'); 
+```
+Equivalent to: `SELECT * FROM users`.
+
+You can do the same with conditions:
+
+```php
+DB::selectAll('users', 'id = ?', [1]); 
+```
+Equivalent to: `SELECT * FROM users WHERE id = 1`.
+
+The first parameter is the table name, the second is the where condition, the third is the argument array.
+
+### Count All
+
+Will return the result of a `SELECT COUNT(*) FROM` query.
+```php
+DB::countAll('users'); 
+```
+Equivalent to: `SELECT COUNT(*) FROM users`.
+
+You can do the same with conditions:
+
+```php
+DB::countAll('users', 'id = ?', [1]); 
+```
+Equivalent to: `SELECT COUNT(*) FROM users WHERE id = 1`.
+
+The first parameter is the table name, the second is the where condition, the third is the argument array.
+
+
+### Delete All
+
+Will return the result of a `DELETE FROM` query.
+```php
+DB::deleteAll('users'); 
+```
+Equivalent to: `DELETE FROM users`.
+
+You can do the same with conditions:
+
+```php
+DB::deleteAll('users', 'id = ?', [1]); 
+```
+Equivalent to: `DELETE FROM users WHERE id = 1`.
+
+The first parameter is the table name, the second is the where condition, the third is the argument array.
