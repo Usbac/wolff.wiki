@@ -26,27 +26,35 @@ You can manually create the cache folder if it doesn't exists, using the `create
 Cache::createFolder();
 ```
 
-### Exists
+### Has
 
-If you want to know if a cache file already exists for a view you can use the `exists` method.
+If you want to know if a cache file already exists for a view you can use the `has` method.
 
 ```php
-Cache::exists('home');
+Cache::has('home');
 ```
 
 That will return true if the home cache file exists, false otherwise.
 
 ### Clear
 
-You can delete a cache file using the `clear` method.
+You can delete a cache file using the `delete` method.
 
 ```php
-Cache::clear('home');
+Cache::delete('home');
 ```
 
 That will delete the home cache file.
 
-If no parameter is passed to the method, it will clear all the cache.
+### Clear
+
+You can delete all the cache using the `clear` method.
+
+```php
+Cache::clear();
+```
+
+That will delete all the cache files.
 
 ### Expired
 
