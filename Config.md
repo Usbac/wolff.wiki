@@ -20,7 +20,9 @@ The `config.php` file has the following definitions:
 
 ### Directories
 
-* **WOLFF_SYS_DIR**: the directory of the Wolff project.
+* **WOLFF_ROOT_DIR**: the directory of the Wolff project.
+
+* **WOLFF_SYS_DIR**: the directory of the system folder.
 
 * **WOLFF_APP_DIR**: the directory of the app folder.
 
