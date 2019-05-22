@@ -30,6 +30,10 @@ Returns the project root path.
 
 Returns the absolute project root path.
 
+### getSystemDirectory
+
+Returns the system folder path.
+
 ### getAppDirectory
 
 Returns the app folder path.
