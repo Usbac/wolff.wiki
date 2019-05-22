@@ -26,10 +26,6 @@ Returns the current language being used by Wolff.
 
 Returns the project root path.
 
-### getAbsoluteDirectory
-
-Returns the absolute project root path.
-
 ### getSystemDirectory
 
 Returns the system folder path.
