@@ -20,10 +20,10 @@ The default life time for a cache file is One week, it is specified as a constan
 
 ### Create folder
 
-You can manually create the cache folder if it doesn't exists, using the `createFolder` method.
+You can manually create the cache folder if it doesn't exists, using the `mkdir` method.
 
 ```php
-Cache::createFolder();
+Cache::mkdir();
 ```
 
 ### Has
