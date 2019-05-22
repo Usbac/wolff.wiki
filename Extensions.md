@@ -125,7 +125,7 @@ Extension::getFolder();
 Create the extension folder if doesn't exists (it is done automatically anyway):
 
 ```php
-Extension::makeFolder();
+Extension::mkdir();
 ```
 
 ### Extension details
