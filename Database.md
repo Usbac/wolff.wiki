@@ -1,6 +1,4 @@
-You can run queries using the DB connection or the query builder [Easql](https://github.com/Usbac/Wolff/wiki/Query-builder).
-
-First you need to use the `Core\DB` class, then you can use the following methods.
+You can run queries using the DB connection. First you need to `use Core\DB` in your class, then you can use the following methods.
 
 ## Methods
 
