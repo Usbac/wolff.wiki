@@ -1,10 +1,10 @@
-Instead of managing the $_SESSION variable directly, you can use the Wolff session class. Every controller and model has one named session.
+Instead of managing the `$_SESSION` variable directly, you can use the Wolff Session class. Every controller has one named session.
 
 All the session methods work with the time expressed in minutes (unless it’s specified here).
 
-## Methods
+## General methods
 
-### General
+### start
 
 Start the session:
 
@@ -12,19 +12,25 @@ Start the session:
 $this->session->start();
 ```
 
-Get the quantity of session variables:
+### count
+
+Count the session variables:
 
 ```php
 $this->session->count();
 ```
 
-Set session global time:
+### setTime
+
+Set the session global time:
 
 ```php
 $this->session->setTime(10);
 ```
 
-Get session time (in seconds):
+### getTime
+
+Get the session time (in seconds):
 
 ```php
 $this->session->getTime();
@@ -35,6 +41,8 @@ Get session time with format (Hours, minutes and seconds):
 ```php
 $this->session->getTime(true);
 ```
+
+### getRaminingTime
 
 Get session remaining time (in seconds):
 
@@ -48,11 +56,15 @@ Get session remaining time with format (Hours, minutes and seconds):
 $this->session->getRemainingTime(true);
 ```
 
+### unset
+
 Unset session:
 
 ```php
 $this->session->empty();
 ```
+
+### destroy
 
 Destroy session:
 
@@ -60,13 +72,17 @@ Destroy session:
 $this->session->kill();
 ```
 
-### Variables
+## Variable methods
 
-Declaring a session variable:
+### set
+
+Declare a session variable:
 
 ```php
 $this->session->set('name', $value);
 ```
+
+### get
 
 Getting a session variable:
 
@@ -74,17 +90,23 @@ Getting a session variable:
 $this->session->get('name');
 ```
 
+### has
+
 Check if a session variable exists:
 
 ```php
 $this->session->has('name');
 ```
 
+### unset
+
 Unset a session variable:
 
 ```php
 $this->session->unset('name');
 ```
+
+### getVarTime
 
 Getting variable time (in seconds):
 
@@ -98,26 +120,18 @@ Getting variable time with format (Hours, minutes and seconds):
 $this->session->getVarTime('name', true);
 ```
 
+### setVarTime
+
 Setting variable time:
 
 ```php
 $this->session->setVarTime('name', 10);
 ```
 
+### addVarTime
+
 Adding time to a variable:
 
 ```php
 $this->session->addVarTime('name', 10);
-```
-
-Set a flash variable (will be destroyed on next HTTP response):
-
-```php
-$this->session->setFlash('name', $value);
-```
-
-Get a flash variable:
-
-```php
-$this->session->getFlash('name');
 ```
