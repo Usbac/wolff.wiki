@@ -46,6 +46,16 @@ Str::interpolate('Your firstname is {first} and your lastname is {last}', $value
 The first parameter is the string, the second one is the array with the placeholders values.
 The placeholders in the string should have this {key} format.
 
+### toUtf8
+
+Converts a string with any encoding to UTF-8 and returns it.
+
+Keep in mind that the string encoding detection is not perfect.
+
+```php
+Str::toUtf8($string);
+```
+
 ### limit
 
 Returns a truncated string with the specified length.
