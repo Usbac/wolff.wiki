@@ -30,15 +30,23 @@ DB::runJson('SELECT * FROM table');
 
 ### Last inserted ID
 
-You can get the last inserted ID in the database with `getLastId`.
+Returns the last inserted ID in the database.
 
 ```php
 DB::getLastId();
 ```
 
+### Last statement
+
+Returns the last PDO statement executed.
+
+```php
+DB::getLastStmt();
+```
+
 ### Last Query
 
-You can get the last query executed with `getLastSql`.
+Returns the last query executed.
 
 ```php
 DB::getLastSql();
