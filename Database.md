@@ -28,16 +28,6 @@ Get the result as a JSON instead of an array.
 DB::runJson('SELECT * FROM table'); 
 ```
 
-### Run CSV
-
-Export the result to a csv file.
-
-```php
-DB::runCsv('filename', 'SELECT * FROM users'); 
-```
-
-_The first parameter is the desired file name (without extension), the second parameter is the query._
-
 ### Last inserted ID
 
 You can get the last inserted ID in the database with `getLastId`.
