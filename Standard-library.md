@@ -18,6 +18,26 @@ The same can be applied to models, views and much more. Using the `functionExist
 
 You can get the configuration constants through the following functions:
 
+### getServer
+
+Returns the current server.
+
+### getDB
+
+Returns the current database name.
+
+### getDBMS
+
+Returns the current database management system.
+
+### getDbUser
+
+Returns the current database username.
+
+### getDbPass
+
+Returns the current database username password.
+
 ### getLanguage
 
 Returns the current language being used by Wolff.
@@ -63,7 +83,7 @@ wolffVersion();
 //In this case it should return 0.9.1
 ```
 
-_Keep in mind that the paths returned by the `config.php` functions are relative to the server root._
+_Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublicDirectory` function._
 
 ## Path
 
@@ -165,7 +185,7 @@ Returns the HTTP User Agent information (equivalent to `$_SERVER['HTTP_USER_AGEN
 
 Returns the server root path (equivalent to `$_SERVER['DOCUMENT_ROOT']`).
 
-### inCLI
+### inCli
 
 Returns true if the current code is running in a Command Line Interface, false otherwise.
 
