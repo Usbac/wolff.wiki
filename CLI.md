@@ -30,10 +30,8 @@ That will show you a list of all the controllers.
 The function can be called followed by one of these commands:
 
 * `controllers`: All the controllers
-* `models`: Available models
 * `views`: Available views (php and html)
 * `extensions`: Available extensions
-* `libraries`: Available libraries
 * `languages`: Available languages
 * `routes`: Declared routes
 * `blocked`: Blocked routes
@@ -108,40 +106,6 @@ If you specify a path like this:
 
 ```
 php wolffie mk view sub/homepage
-```
-
-And the sub folder doesn't exist, it will be created automatically.
-
-
-### Library
-
-Creating a new library:
-
-```
-php wolffie mk library homepage
-```
-
-That will create a homepage.php file inside the app/library folder with the following code inside:
-
-```php
-<?php 
-
-namespace Library; 
-
-class homepage 
-{ 
-
-    public function index() { 
-        //Code
-    } 
-
-} 
-```
-
-If you specify a path like this:
-
-```
-php wolffie mk library sub/homepage
 ```
 
 And the sub folder doesn't exist, it will be created automatically.
@@ -309,18 +273,18 @@ That will export all the content of the table named tablename in a .csv file and
 
 ## Set
 
-You can change the constants defined in the config.php file using the set function.
+You can change the constants defined in the `config.php` file using the set function.
 
 Easy example changing the language to spanish:
 
 ```
-php wolffie set wolff_language 'spanish'
+php wolffie set language 'spanish'
 ```
 
 That will replace the line where the language is defined with this:
 
 ```php
-define('WOLFF_LANGUAGE', 'spanish');
+'language' => 'spanish',
 ```
 
 Keep in mind that when calling the set function, the constant name doesn't need to be uppercase.
@@ -348,5 +312,3 @@ Calling the `version` function, will give you the current Wolff version.
 ```
 php wolffie version
 ```
-
-Keep in mind that the version is specified in the composer.json file.
