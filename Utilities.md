@@ -24,7 +24,7 @@ class Example
 Now add the following code to your `system/definitions/Utilities.php` file:
 
 ```php
-Loader::utility('example', 'Example'); 
+Factory::addUtility('example', 'Example'); 
 ```
 
 The first parameter is the name that will be used to refer to the class in the controllers. The second parameter is the utility class name.
