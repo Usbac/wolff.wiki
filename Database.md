@@ -4,21 +4,42 @@ You can run queries using the DB connection. First you need to `use Core\DB` in 
 
 ### Run
 
-This will run a normal query and return its result.
+The `run` method returns a stdClass.
 
 ```php
 DB::run('SELECT * FROM table');
 ```
 
-### Prepared queries
-
-You can prepare a query passing an array (or single variable) as the second parameter.
+You can prepare a query passing an array or single variable as the second parameter.
 
 ```php
 DB::run('SELECT * FROM users WHERE id = ?', $id); 
 ```
 
-_The methods shown above will return the query result as an associative array._
+Get the query result as an associative array with the `rows` property.
+
+```php
+DB::run('SELECT * FROM table')->rows;
+```
+
+Get the query result as an associative array sliced.
+
+```php
+DB::run('SELECT * FROM table')->limit(0, 5);
+//Only the 5 first rows will be returned
+```
+
+Get the first element of the query result with the `first` method.
+
+```php
+DB::run('SELECT * FROM table')->first();
+```
+
+Count the query rows.
+
+```php
+DB::run('SELECT * FROM table')->count();
+```
 
 ### Run JSON
 
@@ -196,9 +217,11 @@ The first parameter is the table name, the second is the where condition, the th
 ### Count All
 
 Will return the result of a `SELECT COUNT(*) FROM` query.
+
 ```php
 DB::countAll('users'); 
 ```
+
 Equivalent to: `SELECT COUNT(*) FROM users`.
 
 You can do the same with conditions:
@@ -206,6 +229,7 @@ You can do the same with conditions:
 ```php
 DB::countAll('users', 'id = ?', [1]); 
 ```
+
 Equivalent to: `SELECT COUNT(*) FROM users WHERE id = 1`.
 
 The first parameter is the table name, the second is the where condition, the third is the argument array.
@@ -224,6 +248,7 @@ You can do the same with conditions:
 ```php
 DB::deleteAll('users', 'id = ?', [1]); 
 ```
+
 Equivalent to: `DELETE FROM users WHERE id = 1`.
 
 The first parameter is the table name, the second is the where condition, the third is the argument array.
