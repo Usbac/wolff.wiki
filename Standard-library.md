@@ -46,6 +46,10 @@ Returns the current language being used by Wolff.
 
 Returns the project root path.
 
+### getProjectDirectory
+
+Returns the project root path relative to the server root.
+
 ### getSystemDirectory
 
 Returns the system folder path.
@@ -83,7 +87,7 @@ wolffVersion();
 //In this case it should return 0.9.1
 ```
 
-_Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublicDirectory` function._
+_Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublicDirectory` and `getProjectDirectory` functions._
 
 ## Path
 
