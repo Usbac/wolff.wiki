@@ -22,6 +22,12 @@ Get the query result as an associative array with the `rows` property.
 DB::run('SELECT * FROM table')->rows;
 ```
 
+Get the result as a JSON instead of an array.
+
+```php
+DB::run('SELECT * FROM table')->toJson(); 
+```
+
 Get the query result as an associative array sliced.
 
 ```php
@@ -41,13 +47,6 @@ Count the query rows.
 DB::run('SELECT * FROM table')->count();
 ```
 
-### Run JSON
-
-Get the result as a JSON instead of an array.
-
-```php
-DB::runJson('SELECT * FROM table'); 
-```
 
 ### Last inserted ID
 
