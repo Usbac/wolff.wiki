@@ -113,7 +113,7 @@ To write else if:
 You can write foreach loops the following way:
 
 ```php
-{ for $array as $key=>$value }
+{ foreach $array as $key=>$value }
     // code
 { foreach }
 ```
@@ -129,7 +129,7 @@ That is the equivalent to this:
 You can also write foreach loops this way:
 
 ```php
-{ for $array as $element }
+{ foreach $array as $element }
     // code
 { foreach }
 ```
