@@ -28,18 +28,18 @@ Set the session global time:
 $this->session->setTime(10);
 ```
 
-### getTime
+### getStartTime
 
 Get the session time (in seconds):
 
 ```php
-$this->session->getTime();
+$this->session->getStartTime();
 ```
 
 Get session time with format (Hours, minutes and seconds):
 
 ```php
-$this->session->getTime(true);
+$this->session->getStartTime(true);
 ```
 
 ### getRaminingTime
