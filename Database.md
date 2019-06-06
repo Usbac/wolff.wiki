@@ -1,10 +1,6 @@
 You can run queries using the DB connection. First you need to `use Core\DB` in your class, then you can use the following methods.
 
-## Methods
-
-### Run
-
-The `run` method returns a stdClass.
+The `run` method returns a Query object.
 
 ```php
 DB::run('SELECT * FROM table');
@@ -16,17 +12,25 @@ You can prepare a query passing an array or single variable as the second parame
 DB::run('SELECT * FROM users WHERE id = ?', $id); 
 ```
 
-Get the query result as an associative array with the `rows` property.
+## Query methods
+
+### get
+
+Get the query result as an associative array with the `get` method.
 
 ```php
-DB::run('SELECT * FROM table')->rows;
+DB::run('SELECT * FROM table')->get();
 ```
+
+### toJson
 
 Get the result as a JSON instead of an array.
 
 ```php
 DB::run('SELECT * FROM table')->toJson(); 
 ```
+
+### limit
 
 Get the query result as an associative array sliced.
 
@@ -35,11 +39,15 @@ DB::run('SELECT * FROM table')->limit(0, 5);
 //Only the 5 first rows will be returned
 ```
 
+### first
+
 Get the first element of the query result with the `first` method.
 
 ```php
 DB::run('SELECT * FROM table')->first();
 ```
+
+### count
 
 Count the query rows.
 
@@ -47,8 +55,61 @@ Count the query rows.
 DB::run('SELECT * FROM table')->count();
 ```
 
+### pick
 
-### Last inserted ID
+Get the query result with only one column.
+
+```php
+DB::run('SELECT * FROM users')->pick('name');
+```
+
+The parameter is the column name, if the specified column doesn't exists, the method will return all the columns (equivalent to the `get` method).
+
+That would return something like this:
+```
+Array
+(
+    [0] => Margaret Brown
+    [1] => Thomas Andrews
+    [2] => Bruce Ismay
+)
+```
+
+### dump
+
+Var dump the query result.
+
+```php
+DB::run('SELECT * FROM table')->dump(); 
+```
+
+### dumpd
+
+Var dump the query result and die.
+
+```php
+DB::run('SELECT * FROM table')->dumpd(); 
+```
+
+### printr
+
+Print the query result in a nice looking way.
+
+```php
+DB::run('SELECT * FROM table')->printr(); 
+```
+
+### printrd
+
+Print the query result in a nice looking way and die.
+
+```php
+DB::run('SELECT * FROM table')->printrd(); 
+```
+
+## General methods
+
+### getLastId
 
 Returns the last inserted ID in the database.
 
@@ -56,7 +117,7 @@ Returns the last inserted ID in the database.
 DB::getLastId();
 ```
 
-### Last statement
+### getLastStmt
 
 Returns the last PDO statement executed.
 
@@ -64,7 +125,7 @@ Returns the last PDO statement executed.
 DB::getLastStmt();
 ```
 
-### Last Query
+### getLastSql
 
 Returns the last query executed.
 
@@ -84,7 +145,7 @@ Finally you can re run the last query:
 DB::runLastSql();
 ```
 
-### Table exists
+### tableExists
 
 Returns true if the specified table exists, false otherwise.
 
@@ -92,7 +153,7 @@ Returns true if the specified table exists, false otherwise.
 DB::tableExists('users');
 ```
 
-### Column exists
+### columnExists
 
 Returns true if the specified column exists, false otherwise.
 
@@ -102,7 +163,7 @@ DB::columnExists('users', 'user_id');
 
 The first parameter is the table where the column is, the second is the column name.
 
-### Get schema
+### getSchema
 
 Returns the complete database schema 
 
@@ -184,7 +245,7 @@ Array
 )
 ```
 
-### Get table
+### getTableSchema
 
 Returns the schema of the specified table.
 
