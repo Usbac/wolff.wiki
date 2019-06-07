@@ -2,21 +2,6 @@ The loader class is the one in charge of loading the models, views, controllers,
 
 Any controller and model that is instantiated already comes with its loader named 'load'.
 
-## Model
-
-Loading a model named home is easy:
-```php
-$this->load->model('home');
-```
-
-This will load the `home.php` file inside the app/model folder, if it is in a sub directory you must specify it like this:
-
-```php
-$this->load->model('subfolder/home');
-```
-
-That will load the `app/model/subfolder/home.php` file.
-
 
 ## Controller
 
@@ -145,22 +130,4 @@ And finally in the view you can do this:
 <?php echo $language['header']; ?>
 
 <?php echo $language['message']; ?>
-```
-
-## Library
-
-A library is just a class that has some functions that don’t fit in the controller or model class and which are supposed to be used in more than one controller or model, with a library you can avoid code repetition.
-
-Loading a library:
-
-```php
-$math_library = $this->load->library('math');
-```
-
-It will look for the `app/library/math.php` file
-
-After that you can call a function of the math library the normal way:
-
-```php
-$math_library->function();
 ```
