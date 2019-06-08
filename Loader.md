@@ -27,6 +27,18 @@ $this->load->controller('home/sayHi');
 
 This will load the home controller and execute its sayHi function instead of index.
 
+## Function
+
+You can load and get the value returned by a controller method using the `function` method.
+
+```php
+$this->load->function('user@getUsers');
+```
+
+That will load the `getUsers` method of the user controller and return its value. 
+
+The controller and method name must be separated by a @.
+
 ## View
 
 For the views it is the same:
