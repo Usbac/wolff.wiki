@@ -172,6 +172,20 @@ $array = array(
 arrayToCsv($array, 'filename');
 ```
 
+### getLocalUrl
+
+Returns the given string as a local url. Useful for redirections.
+
+Example:
+
+```php
+getLocalUrl('home/sayHello');
+```
+
+If the project is located at `http://localhost/wolff`, the function will return `http://localhost/wolff/home/sayHello`.
+
+If the project is located at `https://www.getWolff.com`, the function will return `https://www.getWolff.com/home/sayHello`.
+
 ### getClientIP
 
 Returns the current client IP.
