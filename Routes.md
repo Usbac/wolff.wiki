@@ -72,7 +72,7 @@ Will take the second part of the route as a get variable which you can get from 
 
 ## API
 
-You can define API routes with the api function.
+You can define API routes with the `api` method.
 
 It is the same than the `add` function with the difference that this will set the header Content-Type to application/json.
 
@@ -82,8 +82,7 @@ Making a simple API GET route that returns a user information based on its id:
 
 ```php
 Route::api('user/{id}', function () {
-    $user = DB::run("SELECT * FROM users WHERE user_id = ?", Request::get('id'));
-    echo json_encode($user);
+    echo DB::run("SELECT * FROM users WHERE user_id = ?", $_GET['id'])->toJson();
 });
 ```
 
@@ -101,7 +100,7 @@ Will block the access to _example.com/main_page_ only
 
 ## Block recursively
 
-You can block any subroute using the * symbol
+You can block any sub route using the * symbol
 
 ```php
 Route::block('main_page/contact/*');
