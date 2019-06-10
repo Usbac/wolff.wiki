@@ -52,6 +52,8 @@ _It's recommended not to modify these constants._
 
 * **extensions_on**: the extension status, true for enable them, false for disable them.
 
+* **template_on**: the template system status, true for enable the template in the views, false for disable it.
+
 * **cache_on**: the cache status, true for enable the use of cache, false for disable it.
 
 * **maintenance_on**: the maintenance mode status, true for enable the maintenance, false for disable it.
