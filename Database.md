@@ -47,6 +47,14 @@ Get the first element of the query result with the `first` method.
 DB::run('SELECT * FROM table')->first();
 ```
 
+You can pass a column name as parameter to the `first` method.
+
+That will return only the specified column value of the first element.
+
+```php
+DB::run('SELECT * FROM table')->first('column');
+```
+
 ### count
 
 Count the query rows.
