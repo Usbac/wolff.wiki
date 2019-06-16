@@ -36,10 +36,6 @@ _It's recommended not to modify these constants._
 
 ### General
 
-* **version**: the current version of Wolff.
-
-* **start**: the start time of the page load, used for the benchmark function.
-
 * **title**: the page meta title.
 
 * **main_page**: the site's home page.
