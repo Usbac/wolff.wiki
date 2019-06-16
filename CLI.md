@@ -16,7 +16,7 @@ Wolffie has the following general commands.
 
 ## List
 
-The list function will show you a list of all the elements available in the project like the controllers, models, views and more.
+The list function will show you a list of all the elements available in the project like the controllers, views and more.
 
 To call it just write `ls` followed by the element.
 
@@ -37,6 +37,7 @@ The function can be called followed by one of these commands:
 * `blocked`: Blocked routes
 * `redirects`: Route redirections
 * `public`: Files in the public folder
+* `cache`: Files in the cache folder
 * `ip`: IPs in the maintenance mode white list
 * `config`: Config constants defined in config.php
 
@@ -156,7 +157,7 @@ Creating a new page:
 php wolffie mk page homepage
 ```
 
-That will create a controller, model and view for the homepage automatically.
+That will create a controller and view for the homepage automatically.
 
 
 ### Language
@@ -248,9 +249,11 @@ php wolffie rm controller homepage
 
 That will delete the homepage.php file in the app/controller folder.
 
-The same can be applied to a `model`, `library`, `language`, `ip` or `extension`.
+The same can be applied to a `language`, `ip`, `cache` or `extension`.
 
 When deleting a view, the file extension must be specified, since a view can be a php, html or phtml file.
+
+If no name is specified when running a `rm cache` command, all the cache files will be deleted.
 
 Example deleting the homepage view
 
