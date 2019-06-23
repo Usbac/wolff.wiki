@@ -2,6 +2,8 @@ The template system of Wolff allows you to write cleaner PHP code in your views,
 
 It only works in the views and is completely optional, so you can write normal PHP code if you want to.
 
+The template system can be completely disabled if the `template_on` key in the `system/config.php` file is equal to false.
+
 ## Variables
 
 ### Load 
@@ -75,7 +77,7 @@ You can do this:
 Or even better use the complete syntax of the template:
 
 ```php
-{ for $array as $key => $value }
+{ foreach $array as $key => $value }
     // code
 { foreach }
 ```
@@ -180,6 +182,7 @@ This are the available functions and their PHP equivalent:
 | lower       | strtolower       | all text to lowercase                          |
 | upperf      | ucfirst          | first letter to uppercase                      |
 | length      | strlen           | string length                                  |
+| count       | count            | array length                                   |
 | title       | ucwords          | all first word letters to uppercase            |
 | md5         | md5              | md5 hash value                                 |
 | countwords  | str_word_count   | number of words                                |
@@ -187,6 +190,21 @@ This are the available functions and their PHP equivalent:
 | nl2br       | nl2br            | insert HTML line breaks before newlines        |
 | join(var)   | implode          | Join an array by a text (var)                  |
 | repeat(var) | str_repeat       | repeat a string fixed number of times (var)    |
+
+
+## Escape
+
+You may want to escape the template tags, in that situation only prefix your text/tag with an `~` symbol, like this:
+
+```
+~{{ $message }}
+```
+
+That will leave this in the HTML returned to the client:
+
+```
+{{ $message }}
+```
 
 ## Include
 
