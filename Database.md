@@ -65,13 +65,11 @@ DB::run('SELECT * FROM table')->count();
 
 ### pick
 
-Get the query result with only one column.
+Get the query result only with the specified columns.
 
 ```php
 DB::run('SELECT * FROM users')->pick('name');
 ```
-
-The parameter is the column name, if the specified column doesn't exists, the method will return all the columns (equivalent to the `get` method).
 
 That would return something like this:
 ```
@@ -80,6 +78,29 @@ Array
     [0] => Margaret Brown
     [1] => Thomas Andrews
     [2] => Bruce Ismay
+)
+```
+
+```php
+DB::run('SELECT * FROM users')->pick('name', 'age');
+```
+
+That would return something like this:
+```
+Array
+(
+    [0] => Array
+        (
+            [name] => Margaret Brown
+            [age] => 40
+        )
+
+    [1] => Array
+        (
+            [name] => Thomas Andrews
+            [age] => 45
+        )
+
 )
 ```
 
