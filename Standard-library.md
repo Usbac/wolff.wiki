@@ -89,6 +89,13 @@ wolffVersion();
 
 _Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublicDirectory` and `getProjectDirectory` functions._
 
+_The functions related to directories can take a string as a parameter which will be concatenated to the directory returned. Example:_
+
+```php
+getPublicDirectory('home.png');
+//In this case it will return 'localhost/wolff/public/home.png'
+```
+
 ## Path
 
 You can get the complete path of an element (relative to the server root folder) calling the path methods which return a string with the respective path.
