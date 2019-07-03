@@ -237,7 +237,7 @@ Returns the time between the page load start and the current time in seconds as 
 
 You can add your own functions to the standard library this way.
 
-1. Create a php file with the following structure:
+1. Create a php file with the following structure in the `system/definitions` folder:
 
 ```php
 <?php
@@ -254,7 +254,7 @@ namespace {
 3. After that add the following line to your composer.json file inside the autoload > files array
 
 ```
-"system/stdlib/yourfilename.php",
+"system/definitions/yourfilename.php",
 ```
 
 4. Remember to run `composer dump-autoload` for the changes to take effect.
