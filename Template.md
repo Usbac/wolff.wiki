@@ -192,6 +192,26 @@ This are the available functions and their PHP equivalent:
 | repeat(var) | str_repeat       | repeat a string fixed number of times (var)    |
 
 
+## Import
+
+Instead of using the html script and link tags for importing external files, you can include them using the template tags.
+
+```
+{% style="styles.css" %}
+```
+Equivalent to: `<link rel="stylesheet" type="text/css" href="styles.css"/>`
+
+```
+{% script="scripts.js" %}
+```
+Equivalent to: `<script type="text/javascript" src="scripts.js"></script>`
+
+```
+{% icon="img.svg" %}
+```
+Equivalent to: `<link rel="icon" href="img.svg">`
+
+
 ## Escape
 
 You may want to escape the template tags, in that situation only prefix your text/tag with an `~` symbol, like this:
