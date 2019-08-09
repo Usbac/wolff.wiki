@@ -22,15 +22,27 @@ $response->header('Content-Type', 'text/html; charset=utf-8')
 
 ### getHeaders
 
-Returns all the response headers.
+Returns all the response headers (as an associative array).
+
+```php
+$response->getHeaders();
+```
 
 ### getStatusCode
 
 Returns the response HTTP status code.
 
+```php
+$response->getStatusCode();
+```
+
 ### getRedirect
 
 Returns the response url.
+
+```php
+$response->getRedirect();
+```
 
 ### header
 
