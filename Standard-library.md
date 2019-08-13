@@ -158,6 +158,27 @@ dumpd($str);
 
 Var dump all the current variables.
 
+### isJson
+
+Returns true if the given string is a json.
+
+```php
+$json = '{name: "John", age: 21, city: "New York"}';
+isJson($json);
+//Returns true
+```
+
+### toArray
+
+Returns the given variable as a associative array.
+
+Useful when it is necessary to turn a multidimensional json or std object to an array.
+
+```php
+$json = '{name: "John", age: 21, city: "New York"}';
+toArray($json);
+```
+
 ### arrayToCsv
 
 Convert an array result into a csv file and then downloads it.
