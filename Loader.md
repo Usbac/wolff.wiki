@@ -90,6 +90,22 @@ $this->load->view('home', $data, false);
 ```
 This will force that view to don't use the cache system, keep in mind that the loading time could increase due to this.
 
+### getView
+
+Returns the view content without being rendered.
+
+```php
+$data['sidebar'] = $this->load->getView('home', $data);
+```
+
+### getRender
+
+Returns the view content already rendered.
+
+```php
+$data['sidebar'] = $this->load->getRender('home', $data);
+```
+
 ## Language
 
 When calling the language function of the loader, the data array of the language file is returned. You can load a language this way:
