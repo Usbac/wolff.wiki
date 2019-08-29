@@ -43,8 +43,17 @@ Str::interpolate('Your firstname is {first} and your lastname is {last}', $value
 //Returns 'Your firstname is john and your lastname is doe'.
 ```
 
-The first parameter is the string, the second one is the array with the placeholders values.
-The placeholders in the string should have this {key} format.
+### swap
+
+Returns a string with the two indicated substrings swapped.
+
+```php
+Str::swap("I'm the Alpha, the Omega, everything in between", "Alpha", "Omega");
+
+//Returns "I'm the Omega, the Alpha, everything in between".
+```
+
+The first parameter is the string, the remaining two are the substrings to be swapped.
 
 ### toUtf8
 
