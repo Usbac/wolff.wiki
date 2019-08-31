@@ -12,7 +12,7 @@ As an example, if you want to know if the subfolder/home controller exists you c
 controllerExists('subfolder/home');
 ```
 
-The same can be applied to models, views and much more. Using the `functionExists`, `viewExists`, `languageExists` and `libraryExists`.
+The same can be applied to views and much more. Using the `functionExists`, `viewExists` and `languageExists`.
 
 ## Config
 
@@ -106,7 +106,7 @@ As an example, if you want to know the subfolder/home controller path you can us
 getControllerPath('subfolder/home');
 ```
 
-The same can be applied to models, views and much more. Using the `getControllerPath`, `getViewPath`, `getLanguagePath` and `getLibraryPath`.
+The same can be applied to views and much more. Using the `getControllerPath`, `getViewPath` and `getLanguagePath`.
 
 
 ## Others
