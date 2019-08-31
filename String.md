@@ -172,6 +172,6 @@ pathToNamespace('sub/home');
 Turns a namespace path into a directory path, it replaces backslashes by slashes.
 
 ```php
-pathToNamespace('sub\home');
+namespaceToPath('sub\home');
 //Returns sub/home
 ```
