@@ -64,7 +64,7 @@ The following block of code
 
 ```php
 Route::add('main_page/{name}', function() {
-	echo $_GET['name'];
+	echo Request::get('name');;
 });
 ```
 
