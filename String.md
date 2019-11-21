@@ -19,6 +19,16 @@ Exactly the same can be applied with the `sanitizeEmail`, `sanitizeInt`, `saniti
 
 ## Others
 
+### token
+
+Returns a random generated token.
+
+```php
+Str::token();
+```
+
+The default length of the token is 16 characters, but it can be changed passing a number as the only one parameter to that method.
+
 ### contains
 
 Returns true if a string contains a substring.
