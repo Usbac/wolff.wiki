@@ -36,7 +36,7 @@ Cache::has('home');
 
 That will return true if the home cache file exists, false otherwise.
 
-### Clear
+### Delete
 
 You can delete a cache file using the `delete` method.
 
