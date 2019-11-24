@@ -24,4 +24,4 @@ The other way to install Wolff is through Packagist: open your terminal, move to
 
 This will download the whole project with everything required to run.
 
-If you have any problem during the installation, just remember to clear the Composer cache using: `Composer clear-cache`
+If you have any problem during the installation, just remember to clear the Composer cache using: `composer clear-cache`
