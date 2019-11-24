@@ -247,7 +247,7 @@ getCurrentPage();
 Returns the complete current url without parameters.
 
 ```php
-getCurrentPage();
+getPureCurrentPage();
 //If the current url is http://example.com/homepage?id=2 it will return 'http://example.com/homepage'.
 ```
 
