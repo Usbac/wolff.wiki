@@ -60,7 +60,7 @@ That will create a homepage.php file inside the app/controller folder with the f
 
 namespace Controller; 
 
-class homepage extends \System\Controller { 
+class homepage extends \Core\Controller { 
 
     public function index() { 
         //Code
