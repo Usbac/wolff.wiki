@@ -1,137 +1,139 @@
-Instead of managing the `$_SESSION` variable directly, you can use the Wolff Session class. Every controller has one named session.
+Instead of managing the `$_SESSION` variable directly, you can use the Wolff Session class.
 
 All the session methods work with the time expressed in minutes (unless it’s specified here).
 
 ## General methods
 
-### start
+Just remember to `use Core\Session`.
+
+### Start session
 
 Start the session:
 
 ```php
-$this->session->start();
+Session::start();
 ```
 
-### count
+### Count session variables
 
 Count the session variables:
 
 ```php
-$this->session->count();
+Session::count();
 ```
 
-### setTime
+### Set session time
 
 Set the session global time:
 
 ```php
-$this->session->setTime(10);
+Session::setTime(10);
 ```
 
-### getStartTime
+### Get starting time
 
 Get the session time (in seconds):
 
 ```php
-$this->session->getStartTime();
+Session::getStartTime();
 ```
 
 Get session time with format (Hours, minutes and seconds):
 
 ```php
-$this->session->getStartTime(true);
+Session::getStartTime(true);
 ```
 
-### getRaminingTime
+### Get remaining time
 
 Get session remaining time (in seconds):
 
 ```php
-$this->session->getRemainingTime();
+Session::getRemainingTime();
 ```
 
 Get session remaining time with format (Hours, minutes and seconds):
 
 ```php
-$this->session->getRemainingTime(true);
+Session::getRemainingTime(true);
 ```
 
-### unset
+### Unset
 
 Unset session:
 
 ```php
-$this->session->empty();
+Session::empty();
 ```
 
-### destroy
+### Destroy
 
 Destroy session:
 
 ```php
-$this->session->kill();
+Session::kill();
 ```
 
 ## Variable methods
 
-### set
+### Set
 
 Declare a session variable:
 
 ```php
-$this->session->set('name', $value);
+Session::set('name', $value);
 ```
 
-### get
+### Get
 
 Getting a session variable:
 
 ```php
-$this->session->get('name');
+Session::get('name');
 ```
 
-### has
+### Has
 
 Check if a session variable exists:
 
 ```php
-$this->session->has('name');
+Session::has('name');
 ```
 
-### unset
+### Unset
 
 Unset a session variable:
 
 ```php
-$this->session->unset('name');
+Session::unset('name');
 ```
 
-### getVarTime
+### Get variable time
 
 Getting variable time (in seconds):
 
 ```php
-$this->session->getVarTime('name');
+Session::getVarTime('name');
 ```
 
 Getting variable time with format (Hours, minutes and seconds):
 
 ```php
-$this->session->getVarTime('name', true);
+Session::getVarTime('name', true);
 ```
 
-### setVarTime
+### Set variable time
 
-Setting variable time:
+Set the variable live time:
 
 ```php
-$this->session->setVarTime('name', 10);
+Session::setVarTime('name', 10);
 ```
 
-### addVarTime
+### Add time to variable
 
 Adding time to a variable:
 
 ```php
-$this->session->addVarTime('name', 10);
+Session::addVarTime('name', 10);
 ```
