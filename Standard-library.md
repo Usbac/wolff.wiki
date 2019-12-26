@@ -2,83 +2,132 @@ Beside the custom libraries you can use and create in Wolff, there’s the stand
 
 These functions are accessible from anywhere inside Wolff just like the native PHP functions.
 
-## Exists
-
-If you want to know if an element exists in Wolff, you can use the exists methods which return true if that element exists, or false otherwise.
-
-As an example, if you want to know if the subfolder/home controller exists you can use this:
-
-```php
-controllerExists('subfolder/home');
-```
-
-The same can be applied to views and much more. Using the `functionExists`, `viewExists` and `languageExists`.
-
 ## Config
 
-You can get the configuration constants through the following functions:
+You can get the configuration constants through the following functions.
 
-### getServer
+_Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublicDir` and `getProjectDir` functions._
+
+_The functions related to directories can take a string as a parameter which will be concatenated to the directory returned. Example:_
+
+```php
+getPublicDir('home.png');
+//In this case it will return 'localhost/wolff/public/home.png'
+```
+
+### Get server
 
 Returns the current server.
 
-### getDB
+```php
+getServer();
+```
+
+### Get database
 
 Returns the current database name.
 
-### getDBMS
+```php
+getDB();
+```
+
+### Get database management system
 
 Returns the current database management system.
 
-### getDbUser
+```php
+getDBMS();
+```
+
+### Get database user
 
 Returns the current database username.
 
-### getDbPass
+```php
+getDbUser();
+```
+
+### Get database password
 
 Returns the current database username password.
 
-### getLanguage
+```php
+getDbPass();
+```
+
+### Get language
 
 Returns the current language being used by Wolff.
 
-### getDirectory
+```php
+getLanguage();
+```
+
+### Get directory
 
 Returns the project root path.
 
-### getProjectDirectory
+```php
+getDir();
+```
+
+### Get project directory
 
 Returns the project root path relative to the server root.
 
-### getSystemDirectory
+```php
+getProjectDir();
+```
+
+### Get system directory
 
 Returns the system folder path.
 
-### getAppDirectory
+```php
+getSystemDir();
+```
+
+### Get app directory
 
 Returns the app folder path.
 
-### getPublicDirectory
+```php
+getAppDir();
+```
+
+### Get public path
 
 Returns the public folder path.
 
-### getExtensionDirectory
+```php
+getPublic();
+```
 
-Returns the extensions folder path.
-
-### getCacheDirectory
+### Get cache directory
 
 Returns the cache folder path.
 
-### getPageTitle
+```php
+getCacheDir();
+```
+
+### Get page title
 
 Returns the current page title.
 
-### getMainPage
+```php
+getPageTitle();
+```
+
+### Get main page
 
 Returns the current main page.
 
-### wolffVersion
+```php
+getMainPage();
+```
+
+### Get Wolff version
 
 Returns the current version of Wolff.
 
@@ -87,31 +136,9 @@ wolffVersion();
 //In this case it should return 0.9.1
 ```
 
-_Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublicDirectory` and `getProjectDirectory` functions._
-
-_The functions related to directories can take a string as a parameter which will be concatenated to the directory returned. Example:_
-
-```php
-getPublicDirectory('home.png');
-//In this case it will return 'localhost/wolff/public/home.png'
-```
-
-## Path
-
-You can get the complete path of an element (relative to the server root folder) calling the path methods which return a string with the respective path.
-
-As an example, if you want to know the subfolder/home controller path you can use this:
-
-```php
-getControllerPath('subfolder/home');
-```
-
-The same can be applied to views and much more. Using the `getControllerPath`, `getViewPath` and `getLanguagePath`.
-
-
 ## Others
 
-### echod
+### Echo and die
 
 Echo a variable and then die (for debugging purposes).
 
@@ -119,33 +146,37 @@ Echo a variable and then die (for debugging purposes).
 echod('Lorem ipsum dolor sit amet');
 ```
 
-### println
-
-Echo a variable and a new line.
-
-```php
-println('Lorem ipsum dolor sit amet');
-```
-
-### printr
+### Print array
 
 Print an array in a nice looking way
 
 ```php
-$array = array('laravel', 'codeigniter', 'wolff', 'yii');
+$array = ['laravel', 'codeigniter', 'wolff', 'yii'];
 printr($array);
 ```
 
-### printrd
+This function can take any number of parameters.
+
+```php
+printr($array, $array2, $array3...);
+```
+
+### Print array and die
 
 Print an array in a nice looking way and then die
 
 ```php
-$array = array('laravel', 'codeigniter', 'wolff', 'yii');
+$array = ['laravel', 'codeigniter', 'wolff', 'yii'];
 printrd($array);
 ```
 
-### dumpd
+This function can take any number of parameters.
+
+```php
+printrd($array, $array2, $array3...);
+```
+
+### Var dump and die
 
 Var dump a variable and then die (for debugging purposes).
 
@@ -154,21 +185,61 @@ $str = 'Hello world';
 dumpd($str);
 ```
 
-### dumpAll
+### Var dump all
 
 Var dump all the current variables.
 
-### isJson
+```php
+dumpAll();
+```
+
+### Is int
+
+Returns true if the given parameter complies with an integer.
+
+```php
+isInt('1');
+isInt(1);
+```
+
+Both of the calls showed above will return true.
+
+### Is float
+
+Returns true if the given parameter complies with an integer.
+
+```php
+isFloat('1.5');
+isFloat(1.5);
+```
+
+Both of the calls showed above will return true.
+
+### Is bool
+
+Returns true if the given parameter complies with an boolean.
+
+```php
+isBool(true);
+isBool('1');
+```
+
+Both of the calls showed above will return true.
+
+Only the numeric values 1 and 0, and the strings 'true', 'false', '1' and '0' are counted as boolean.
+
+### Is json
 
 Returns true if the given string is a json.
 
 ```php
 $json = '{name: "John", age: 21, city: "New York"}';
 isJson($json);
-//Returns true
 ```
 
-### toArray
+That will return true.
+
+### To array
 
 Returns the given variable as a associative array.
 
@@ -179,42 +250,42 @@ $json = '{name: "John", age: 21, city: "New York"}';
 toArray($json);
 ```
 
-### arrayToCsv
+### Array to csv
 
 Convert an array result into a csv file and then downloads it.
 
 ```php
-$array = array(
-    0 => array(
+$array = [
+    0 => [
         'name' => 'John Doe',
         'email' => 'john@example.com'
-    ),
-    1 => array(
+    ],
+    1 => [
         'name' => 'Jane Doe',
         'email' => 'jane@example.com'
-    ),
-);
+    ],
+];
 
 //The first parameter is the array, the second is the desired file name (without extension).
 
 arrayToCsv($array, 'filename');
 ```
 
-### getLocalUrl
+### Get url
 
 Returns the given string as a local url. Useful for redirections.
 
 Example:
 
 ```php
-getLocalUrl('home/sayHello');
+url('home/sayHello');
 ```
 
 If the project is located at `http://localhost/wolff`, the function will return `http://localhost/wolff/home/sayHello`.
 
 If the project is located at `https://www.getWolff.com`, the function will return `https://www.getWolff.com/home/sayHello`.
 
-### getClientIP
+### Get client Ip
 
 Returns the current client IP.
 
@@ -223,19 +294,35 @@ getClientIP();
 //In localhost it will return ::1
 ```
 
-### getUserAgent
+### Get user agent
 
 Returns the HTTP User Agent information (equivalent to `$_SERVER['HTTP_USER_AGENT']`).
 
-### getServerRoot
+```php
+getUserAgent();
+```
+
+### Get server root
 
 Returns the server root path (equivalent to `$_SERVER['DOCUMENT_ROOT']`).
 
-### inCli
+```php
+getServerRoot();
+```
+
+### Local
+
+Returns true if the current request is running in localhost.
+
+```php
+local();
+```
+
+### In CLI
 
 Returns true if the current code is running in a Command Line Interface, false otherwise.
 
-### getCurrentPage
+### Get current page
 Returns the current url relative to the project root directory.
 
 ```php
@@ -243,7 +330,7 @@ getCurrentPage();
 //If the current url is localhost/wolff/homepage it will return 'homepage'.
 ```
 
-### getPureCurrentPage
+### Get pure current page
 Returns the complete current url without parameters.
 
 ```php
@@ -251,8 +338,12 @@ getPureCurrentPage();
 //If the current url is http://example.com/homepage?id=2 it will return 'http://example.com/homepage'.
 ```
 
-### getBenchmark
+### Get benchmark time
 Returns the time between the page load start and the current time in seconds as float.
+
+```php
+getBenchmark();
+```
 
 # Adding functions to the Standard library
 
