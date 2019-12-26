@@ -9,11 +9,8 @@ Wolff is a ridiculously small and lightweight PHP framework with useful function
 
 * **Simple**: It’s not only small, but simple as well; with a clean documentation and easy way to use.
 
-* **Extensible**: Take advantage of the custom extensions and templates you can make in Wolff to expand your page.
+* **Extensible**: Take advantage of the middlewares and templates you can make in Wolff to expand your page.
 
 * **Clean**: The routes system allows you to have clean and friendly URLs, and the template system makes the php code cleaner while separating the logic from the view.
 
 * **Dynamic**: You can work however you want without strictly following the Wolff design.
-
-
-_Wiki translation made by Rafael Amaya_
