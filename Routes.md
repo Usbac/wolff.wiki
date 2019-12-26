@@ -1,28 +1,24 @@
 The routes can be managed in a traditional way where the last part of the route can be the controller or a function of the controller.
 
-The following route:
-
-_blog/post/_
+The following route `blog/post/`
 
 Would load the `post.php` file inside the blog folder in the controller path.
 
-So, the following route:
-
-_blog/post/sayHi_
+So, the following route: `blog/post/sayHi`
 
 Will call the `sayHi` function in the post controller class if it exists.
 
-## Add
+## Adding routes
 
 Routes can also be managed in a cleaner and modern way. In the `system/Definitions/Routes.php` file you can define routes, its parameters and what to do.
 
-The first parameter is the desired route, the second is the function that will be executed when accessing to the route, the third and optional parameter is the HTTP return code.
+The first parameter is the desired route, the second is the function that will be executed when accessing to the route, the third and optional parameter is the HTTP code.
 
-The following block of code can be added to `Routes.php`:
+The following block of code can be added to `system/Definitions/Routes.php`:
 
 ```php
 Route::add('main_page', function() {
-	$this->load->controller('home');
+    Controller::call('home');
 });
 ```
 
@@ -30,23 +26,69 @@ The same route but with a HTTP 301 response code:
 
 ```php
 Route::add('main_page', function() {
-	$this->load->controller('home');
+	Controller::call('home');
 }, 301);
 ```
 
-It will load the home controller when accessing to _example.com/main_page_, obviously you can add more stuff to the function.
+It will load the `home` controller when accessing to `example.com/main_page`, obviously you can add more stuff to the function.
 
-The following block of code:
+### Routes methods
+
+#### Get route
 
 ```php
-Route::add('main_page/hi', function() {
-	$this->load->controller('home/sayHi');
+Route::get('main_page', function() {
+	// Code
 });
 ```
 
-Will load the sayHi function in the home controller when accessing to _example.com/main_page/hi_
+#### Post route
 
-### Load a controller directly
+```php
+Route::post('main_page', function() {
+	// Code
+});
+```
+
+#### Put route
+
+```php
+Route::put('main_page', function() {
+	// Code
+});
+```
+
+#### Patch route
+
+```php
+Route::patch('main_page', function() {
+	// Code
+});
+```
+
+#### Delete route
+
+```php
+Route::delete('main_page', function() {
+	// Code
+});
+```
+
+### Specifying content-type
+
+You can specify the content type of the route using one of the following prefixes: `json:`, `plain:` and `xml:`.
+
+Example: 
+
+```php
+Route::get('json:users/get/{id}', function() {
+	// Code
+});
+```
+
+That will set the content-type of the route to `application/json`. If no content type is specified, by default `text/html` will be used.
+
+## Controller loading
 
 You can load a controller in a easier way if you pass a string as the second parameter. It'll be taken as the name of the controller which will be loaded.
 
@@ -56,7 +98,7 @@ Route::add('main_page', 'home');
 
 It will load the home controller when accessing to _example.com/main_page_.
 
-## Add with parameters
+## Route parameters
 
 You can use get parameters in the URL
 
@@ -68,23 +110,21 @@ Route::add('main_page/{name}', function() {
 });
 ```
 
-Will take the second part of the route as a get variable which you can get from the common $_GET array using its name as the key, variables should be put between brackets and only be alphanumeric characters.
+Will take the second part of the route as a get variable which you can get from the common `$_GET` array using its name as the key, parameters should be put between brackets and only be alphanumeric characters.
 
-## API
+### Optional parameters
 
-You can define API routes with the `api` method.
+You can also use optional get parameters in the URL
 
-It is the same than the `add` function with the difference that this will set the header Content-Type to application/json.
-
-The first parameter is the desired route, the second is the function that will be executed when accessing to the route, the third is the HTTP response code.
-
-Making a simple API GET route that returns a user information based on its id:
+The following block of code
 
 ```php
-Route::api('user/{id}', function () {
-    echo DB::run("SELECT * FROM users WHERE user_id = ?", $_GET['id'])->toJson();
+Route::add('main_page/{name?}', function() {
+	echo Request::get('name');
 });
 ```
+
+Will take the second part of the route as a get variable which you can get from the common `$_GET` array using its name as the key, parameters should be put between brackets, end with a question mark inside them and only be alphanumeric characters.
 
 ## Block
 
@@ -106,7 +146,7 @@ You can block any sub route using the * symbol
 Route::block('main_page/contact/*');
 ```
 
-This will block any route that has access to any _main_page/contact_ subdirectory, keep in mind that _main_page/contact_ itself will still be accessible
+This will block any route that has access to any `main_page/contact` subdirectory, keep in mind that `main_page/contact` itself will still be accessible
 
 ## Redirect
 
@@ -128,16 +168,17 @@ Will do the same but returning a 200 HTTP response code.
 
 The Route class has some useful methods that you can use.
 
-### exists
+### Route exists
 
 Returns true if a view exists, false otherwise.
 
 ```php
 Route::exists('home');
-//Will return true if the home route exists
 ```
 
-### getRoutes
+That will return true if the home route exists
+
+### Get routes
 
 Returns all the available routes.
 
@@ -145,7 +186,7 @@ Returns all the available routes.
 Route::getRoutes();
 ```
 
-### getRedirects
+### Get redirections
 
 Returns all the available redirections.
 
@@ -153,7 +194,7 @@ Returns all the available redirections.
 Route::getRedirects();
 ```
 
-### getBlocked
+### Get blocked
 
 Returns all the blocked routes.
 
