@@ -4,7 +4,8 @@ Just remember to `use Core\Log`.
 
 ## Files
 
-The logging files are located by default in the `system/logs` folder. 
+The logging files are located by default in the `system/logs` folder.
+
 Every logging file represents a day and contains logs with the following format:
 
 ```
@@ -12,6 +13,18 @@ Every logging file represents a day and contains logs with the following format:
 ```
 
 ## Methods
+
+### Is enabled
+
+You can check whetever or not the log system is enabled with the `isEnabled` method.
+
+```php
+Log::isEnabled();
+```
+
+If the log system is disabled, nothing will happen when running the common log methods explained below.
+
+### Logging
 
 Logging a simple information:
 
