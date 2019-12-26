@@ -3,6 +3,10 @@
 
 Wolff is a ridiculously small and lightweight PHP framework with useful functions and utilities.
 
+## 1.0 Documentation
+
+This is the documentation relative to the version 2.0, to see the documentation of the 1.0 version, [click here](https://getwolff.com/doc/1.x/home).
+
 ## Features:
 
 * **Fast**: Due to its small size and simplicity, you don’t have to worry about loading times or resource usage.
