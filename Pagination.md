@@ -1,8 +1,6 @@
-Every core method related to views is available in the `Core\View` class.
+The pagination utility makes incredibly easy the process of creating a page with pagination.
 
 ## Usability
-
-The pagination utility makes incredibly easy the process of creating a page with pagination.
 
 Its main method `get` returns an array with the elements that will be shown in a pagination view.
 
@@ -92,7 +90,6 @@ The pagination utility has the following options:
 * **url_format**: The format of the url, basically will be the link to use for every page.
 
 * **show_ends**: Display or not the first and last page.
-
 
 
 ## General methods
