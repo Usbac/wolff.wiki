@@ -52,4 +52,4 @@ You can know if the current client IP address is in the white list with the foll
 Maintenance::isClientAllowed();
 ```
 
-**Remember that you can add and remove IPs using the [CLI of Wolff](https://github.com/Usbac/Wolff/wiki/CLI#ip) too.**
+**Remember that you can add and remove IPs using the CLI of Wolff too**.
