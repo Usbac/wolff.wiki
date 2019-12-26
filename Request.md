@@ -1,11 +1,34 @@
 Instead of managing the superglobal arrays of PHP directly, Wolff gives you an abstraction layer throught the `Request` class.
 
+## General methods
+
+Just remember to `use Core\Request`.
+
+### Get method
+
+Returns the current request method. It is the equivalent to `$_SERVER['REQUEST_METHOD']`.
+
+```php
+Request::getMethod();
+```
+
+### Matches method
+
+Returns true if the given method matches the current request method, false otherwise.
+
+```php
+Request::matchesMethod('POST');
+```
+
+That will return true if the current request method is POST.
+
+*The parameter doesn't need to be in uppercase.*
 
 ## GET
 
 ### Get
 
-Getting a GET variable:
+Get a GET variable:
 
 ```php
 Request::get('name');
@@ -23,7 +46,7 @@ Request::hasGet('name');
 
 ### Set
 
-Setting a GET variable:
+Set a GET variable:
 
 ```php
 Request::setGet('name');
@@ -44,7 +67,7 @@ If no parameter is passed to the function, all of the `$_GET` array content will
 
 ### Get
 
-Getting a POST variable:
+Get a POST variable:
 
 ```php
 Request::post('name');
@@ -62,7 +85,7 @@ Request::hasPost('name');
 
 ### Set
 
-Setting a POST variable:
+Set a POST variable:
 
 ```php
 Request::setPost('name');
@@ -78,11 +101,71 @@ Request::unsetPost('name');
 
 If no parameter is passed to the function, all of the `$_POST` array content will be unset.
 
+## PUT
+
+### Get
+
+Get a PUT variable:
+
+```php
+Request::put('name');
+```
+
+If no parameter is passed to the function, it will retrieve all the PUT values.
+
+### Has
+
+Check if a PUT variable exists:
+
+```php
+Request::hasPut('name');
+```
+
+## PATCH
+
+### Get
+
+Get a PATCH variable:
+
+```php
+Request::patch('name');
+```
+
+If no parameter is passed to the function, it will retrieve all the PATCH values.
+
+### Has
+
+Check if a PATCH variable exists:
+
+```php
+Request::hasPatch('name');
+```
+
+## DELETE
+
+### Get
+
+Get a DELETE variable:
+
+```php
+Request::delete('name');
+```
+
+If no parameter is passed to the function, it will retrieve all the DELETE values.
+
+### Has
+
+Check if a DELETE variable exists:
+
+```php
+Request::hasDelete('name');
+```
+
 ## FILES
 
 ### Get
 
-Getting a FILE variable:
+Get a FILE variable:
 
 ```php
 Request::file('name');
@@ -102,7 +185,7 @@ Request::hasFile('name');
 
 ### Get
 
-Getting a COOKIE variable:
+Get a COOKIE variable:
 
 ```php
 Request::cookie('name');
@@ -120,7 +203,7 @@ Request::hasCookie('name');
 
 ### Set
 
-Setting a COOKIE variable:
+Set a COOKIE variable:
 
 ```php
 Request::setCookie('name', 'value', 60);
@@ -144,7 +227,7 @@ You can pass a string as the time too:
 Request::setCookie('user_id', '1234', 'forever', 'profile/');
 ```
 
-The user_id variable will be available for the next 5 years only in the 'profile' pages.
+The `user_id` variable will be available for the next 5 years only in the 'profile' pages.
 
 ### Unset
 
