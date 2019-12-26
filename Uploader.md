@@ -1,20 +1,28 @@
 The upload class simplifies the process of uploading files to the server. 
-Every Controller class has its own upload class.
+You can instantiate a new Uploader the following way:
+
+```php
+$uploader = new \Utilities\Uploader();
+```
+
+Then you can user the following methods.
 
 ## General
+
+Just remember to `use Utilities\Uploader`.
 
 ### Max size
 
 You can set the maximum allowed file size (expressed in Kb):
 
 ```php
-$this->upload->setMaxSize(1000);
+$uploader->setMaxSize(1000);
 ```
 
 You can get the maximum allowed file size this way:
 
 ```php
-$this->upload->getMaxSize();
+$uploader->getMaxSize();
 ```
 
 ### Directory
@@ -23,7 +31,7 @@ By default every file is uploaded to the public folder.
 But you can change the default directory this way:
 
 ```php
-$this->upload->setDirectory('images');
+$uploader->setDirectory('images');
 ```
 
 This will upload any file to the public/images folder.
@@ -31,7 +39,7 @@ This will upload any file to the public/images folder.
 You can get the choosen directory this way:
 
 ```php
-$this->upload->getDirectory();
+$uploader->getDirectory();
 ```
 
 ### Last file
@@ -39,7 +47,7 @@ $this->upload->getDirectory();
 To get information about the last file uploaded, you can use the `getLastFile` method:
 
 ```php
-$this->upload->getLastFile();
+$uploader->getLastFile();
 ```
 
 That will return an array with information about the file name, file type, file size, directory, uploader IP, upload date and any upload error.
@@ -52,17 +60,17 @@ You can validate a file format using the `matchFormat` method.
 It will return true if the file matches the formats especified:
 
 ```php
-$matches = $this->upload->matchFormat('examplefile', 'jpg, png, gif'));
+$matches = $uploader->matchFormat('examplefile', 'jpg, png, gif'));
 ```
 
 You can pass a string separated by commas or an array like this:
 
 ```php
 $formats = array('jpg', 'png', 'gif');
-$matches = $this->upload->matchFormat('examplefile', $formats));
+$matches = $uploader->matchFormat('examplefile', $formats));
 ```
 
-## Upload
+## Uploading files
 
 First create a form in your view like this:
 
@@ -77,10 +85,11 @@ Then in your controller create a function named `upload` with the following code
 
 ```php
 //Optional configuration
-$this->upload->setMaxSize(1000)->setDirectory('');
+$uploader->setMaxSize(1000)->setDirectory('');
 
-$this->upload->file('examplefile');
+//File upload
+$uploader->file('examplefile');
 ```
 
-If the examplefile size isn't greater than 1000 Kb it will be uploaded to the public folder.
+If the examplefile size isn't greater than 1000 Kb it will be uploaded to the public directory.
 You are done!
