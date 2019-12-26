@@ -12,7 +12,7 @@ When loading a view from a controller, you can pass as parameter an associative 
 
 ```php
 $data['message'] = 'Hello world';
-$this->load->view('page', $data);
+View::render('page', $data);
 ```
 
 ### Display
@@ -74,14 +74,6 @@ You can do this:
 {% endfor %}
 ```
 
-Or even better use the complete syntax of the template:
-
-```php
-{ foreach $array as $key => $value }
-    // code
-{ foreach }
-```
-
 ## Conditionals
 
 To write conditional statements, put your variable/condition before an interrogation symbol, all of this inside brackets. 
@@ -112,36 +104,12 @@ To write else if:
 
 ## Loops
 
-You can write foreach loops the following way:
-
-```php
-{ foreach $array as $key=>$value }
-    // code
-{ foreach }
-```
-
-That is the equivalent to this:
-
-```php
-<?php foreach ($array as $key=>$value): ?>
-    // code
-<?php endforeach; ?>
-```
-
-You can also write foreach loops this way:
-
-```php
-{ foreach $array as $element }
-    // code
-{ foreach }
-```
-
-You can write traditional for loops too:
+You can write traditional for loops in a short way:
 
 ```php
 { for i in (0, 10) }
     {{$i}}
-{for}
+{endfor}
 ```
 
 The same but using variables:
@@ -149,7 +117,7 @@ The same but using variables:
 ```php
 { for i in (0, length|$text) }
     {{$i}}
-{for}
+{endfor}
 ```
 
 ## Functions
@@ -234,11 +202,11 @@ Example:
 
 ```html
 <div>
-    @load(header.php)
+    @load(header)
 </div>
 ```
 
-That will put all the header.php content inside the div tags.
+That will put all the `header.wlf` view content inside the div tags.
 
 ## Extending the template
 
