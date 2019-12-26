@@ -1,6 +1,6 @@
 A Wolff project can enter into maintenance mode quite easily.
 
-The constant WOLFF_MAINTENANCE_ON defined in the `config.php` file indicates if the project is under maintenance or not, just change its value to `true` if you want to activate it.
+The constant `maintenance_on` defined in the `config.php` file indicates if the project is under maintenance or not, just change its value to `true` if you want to activate it.
 
 When under maintenance, a default `_maintenance.php` controller will be called if the client IP address isn't in the white list.
 
