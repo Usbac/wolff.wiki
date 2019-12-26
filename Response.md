@@ -8,12 +8,12 @@ Creating a new Response:
 $response = new Response();
 ```
 
-The `header`, `remove`, `setStatusCode` and `redirect` methods can be used as chained methods.
+The `header`, `remove`, `setCode` and `redirect` methods can be used as chained methods.
 Making the process of creating a new Response easier and quicker.
 
 ```php
 $response->header('Content-Type', 'text/html; charset=utf-8')
-         ->setStatusCode(200)
+         ->setCode(200)
          ->redirect('https://getwolff.com')
          ->go();
 ```
@@ -28,15 +28,23 @@ Returns all the response headers (as an associative array).
 $response->getHeaders();
 ```
 
-### getStatusCode
+### Set HTTP code
+
+Set the HTTP status code.
+
+```php
+$response->setCode(200);
+```
+
+### Get HTTP code
 
 Returns the response HTTP status code.
 
 ```php
-$response->getStatusCode();
+$response->getCode();
 ```
 
-### getRedirect
+### Get redirect url
 
 Returns the response url.
 
@@ -44,7 +52,7 @@ Returns the response url.
 $response->getRedirect();
 ```
 
-### header
+### Add header
 
 Add a new header to the response.
 
@@ -54,7 +62,7 @@ $response->header('Content-Type', 'text/html; charset=utf-8');
 
 The first parameter is the header's key, the second is the header's value.
 
-### remove
+### Remove header
 
 Remove a header if it exists.
 
@@ -64,15 +72,7 @@ $response->remove('Content-Type');
 
 The parameter must be the desired header's key to delete.
 
-### setStatusCode
-
-Set the HTTP status code.
-
-```php
-$response->setStatusCode(200);
-```
-
-### redirect
+### Redirect url
 
 Set the Response's url. 
 
@@ -80,13 +80,13 @@ Set the Response's url.
 $response->redirect('https://getwolff.com');
 ```
 
-The HTTP status code can be pass as an optional second parameter (this will overwrite the previous status code).
+The HTTP status code can be pass as an optional second parameter (this will overwrite the existing status code).
 
 ```php
 $response->redirect('https://getwolff.com', 200);
 ```
 
-### go
+### Go
 
 Execute the response with all of its values.
 
