@@ -12,9 +12,19 @@ You can prepare a query passing an array or single variable as the second parame
 DB::run('SELECT * FROM users WHERE id = ?', $id); 
 ```
 
+### Is enabled
+
+You can check whetever or not the database system is enabled with the `isEnabled` method.
+
+```php
+DB::isEnabled();
+```
+
+That returns true if the database system is enabled, false otherwise.
+
 ## Query methods
 
-### get
+### Get
 
 Get the query result as an associative array with the `get` method.
 
@@ -22,7 +32,7 @@ Get the query result as an associative array with the `get` method.
 DB::run('SELECT * FROM table')->get();
 ```
 
-### toJson
+### To Json
 
 Get the result as a JSON instead of an array.
 
@@ -30,7 +40,7 @@ Get the result as a JSON instead of an array.
 DB::run('SELECT * FROM table')->toJson(); 
 ```
 
-### limit
+### Limit
 
 Get the query result as an associative array sliced.
 
@@ -39,7 +49,7 @@ DB::run('SELECT * FROM table')->limit(0, 5);
 //Only the 5 first rows will be returned
 ```
 
-### first
+### First
 
 Get the first element of the query result with the `first` method.
 
@@ -55,7 +65,7 @@ That will return only the specified column value of the first element.
 DB::run('SELECT * FROM table')->first('column');
 ```
 
-### count
+### Count
 
 Count the query rows.
 
@@ -63,7 +73,7 @@ Count the query rows.
 DB::run('SELECT * FROM table')->count();
 ```
 
-### pick
+### Pick
 
 Get the query result only with the specified columns.
 
@@ -104,7 +114,7 @@ Array
 )
 ```
 
-### dump
+### Var dump
 
 Var dump the query result.
 
@@ -112,7 +122,7 @@ Var dump the query result.
 DB::run('SELECT * FROM table')->dump(); 
 ```
 
-### dumpd
+### Var dump and die
 
 Var dump the query result and die.
 
@@ -120,7 +130,7 @@ Var dump the query result and die.
 DB::run('SELECT * FROM table')->dumpd(); 
 ```
 
-### printr
+### Print result
 
 Print the query result in a nice looking way.
 
@@ -128,7 +138,7 @@ Print the query result in a nice looking way.
 DB::run('SELECT * FROM table')->printr(); 
 ```
 
-### printrd
+### Print result and die
 
 Print the query result in a nice looking way and die.
 
@@ -138,7 +148,15 @@ DB::run('SELECT * FROM table')->printrd();
 
 ## General methods
 
-### getLastId
+### Get Pdo
+
+Returns the PDO object.
+
+```php
+DB::getPdo();
+```
+
+### Get last id
 
 Returns the last inserted ID in the database.
 
@@ -146,7 +164,7 @@ Returns the last inserted ID in the database.
 DB::getLastId();
 ```
 
-### getLastStmt
+### Get last statement
 
 Returns the last PDO statement executed.
 
@@ -154,7 +172,7 @@ Returns the last PDO statement executed.
 DB::getLastStmt();
 ```
 
-### getLastSql
+### Get last query
 
 Returns the last query executed.
 
@@ -174,7 +192,7 @@ Finally you can re run the last query:
 DB::runLastSql();
 ```
 
-### tableExists
+### Table exists
 
 Returns true if the specified table exists, false otherwise.
 
@@ -182,7 +200,7 @@ Returns true if the specified table exists, false otherwise.
 DB::tableExists('users');
 ```
 
-### columnExists
+### Column exists
 
 Returns true if the specified column exists, false otherwise.
 
@@ -192,7 +210,7 @@ DB::columnExists('users', 'user_id');
 
 The first parameter is the table where the column is, the second is the column name.
 
-### getSchema
+### Get schema
 
 Returns the complete database schema 
 
@@ -274,7 +292,7 @@ Array
 )
 ```
 
-### getTableSchema
+### Get table schema
 
 Returns the schema of the specified table.
 
@@ -286,7 +304,7 @@ DB::getTableSchema('user');
 
 The DB class has some fast methods you can use
 
-### Select All
+### Select all
 
 Will return the result of a `SELECT * FROM` query.
 ```php
@@ -303,7 +321,7 @@ Equivalent to: `SELECT * FROM users WHERE id = 1`.
 
 The first parameter is the table name, the second is the where condition, the third is the argument array.
 
-### Count All
+### Count all
 
 Will return the result of a `SELECT COUNT(*) FROM` query.
 
@@ -324,7 +342,7 @@ Equivalent to: `SELECT COUNT(*) FROM users WHERE id = 1`.
 The first parameter is the table name, the second is the where condition, the third is the argument array.
 
 
-### Delete All
+### Delete all
 
 Will return the result of a `DELETE FROM` query.
 ```php
