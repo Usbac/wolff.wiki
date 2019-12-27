@@ -18,10 +18,10 @@ That will return the home controller and run its `index` method
 ### Method
 
 Returns the value of a controller method.
-The first parameter must a string containing the controller name and method both separated by an `@`, the second must be an array with the parameters that will be used for the method.
+The first parameter must be the controller name, the second parameter must be the method name, the third and last parameter must be an array with the parameters that will be used for the method.
 
 ```php
-Controller::method('client@getClientById', [ $client_id ]);
+Controller::method('client', 'getClientById', [ $client_id ]);
 ```
 
 That will call the `getClientById` method of the `client` controller using the second parameter as the parameters.
