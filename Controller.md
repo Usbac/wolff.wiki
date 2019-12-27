@@ -20,7 +20,7 @@ That will return the home controller and run its `index` method
 Returns the value of a controller method.
 The first parameter must a string containing the controller name and method both separated by an `@`, the second must be an array with the parameters that will be used for the method.
 
-```
+```php
 Controller::method('client@getClientById', [ $client_id ]);
 ```
 
@@ -64,7 +64,7 @@ That will return true only if the `app/controllers/home.php` file exists, false 
 
 Returns true if the method of a controller exists, false otherwise.
 
-The parameter must be a string containing the controller name and method both separated by an `@`.
+The first parameter must be the controller name. The second parameter must be the method name.
 
 ```php
 Controller::methodExists('places/info@getInfoById');
