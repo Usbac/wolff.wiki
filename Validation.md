@@ -128,7 +128,7 @@ $validation->setFields($fields);
 
 ### Get invalid values
 
-Get and array with all the invalid values.
+Get an array with all the invalid values.
 
 ```php
 $validation->getInvalidValues();
