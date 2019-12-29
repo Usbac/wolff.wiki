@@ -133,7 +133,7 @@ Returns the current version of Wolff.
 
 ```php
 wolffVersion();
-//In this case it should return 0.9.1
+//In this case it should return 2.0
 ```
 
 ## Others
