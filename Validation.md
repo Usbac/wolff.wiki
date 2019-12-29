@@ -1,4 +1,4 @@
-The validation utility makes incredibly easy the process of validating data.
+The `\utilities\Validation` class makes incredibly easy the process of validating data.
 
 ## Usage
 
