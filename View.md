@@ -56,7 +56,7 @@ Returns the file path of the given view.
 View::getPath('sub/home');
 ```
 
-By default that will return `app/views/sub/home.php`
+By default that will return `app/views/sub/home.wlf`
 
 ### Exists
 
@@ -66,4 +66,4 @@ Returns true if the given view file exists, false otherwise.
 View::exists('home');
 ```
 
-That will return true only if the `app/views/home.php` file exists, false otherwise. 
+That will return true only if the `app/views/home.wlf` file exists, false otherwise. 
