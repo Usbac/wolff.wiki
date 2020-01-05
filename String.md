@@ -143,6 +143,20 @@ Str::unShift('psum dolor sit amet', 'Lorem i');
 
 That will return `Lorem ipsum dolor sit amet`.
 
+### concat Path
+
+Returns all the given strings and/or arrays of strings concatenated as a path.
+
+```php
+Str::concatPath('home', 'public', 'logo.svg');
+```
+
+```php
+Str::concatPath(['home', 'public'], 'logo.svg');
+```
+
+Both examples are the same and will return `home/public/logo.svg`.
+
 ### concat
 
 Returns all the given strings concatenated into one.
