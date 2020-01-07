@@ -6,12 +6,12 @@ These functions are accessible from anywhere inside Wolff just like the native P
 
 You can get the configuration constants through the following functions.
 
-_Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublicDir` and `getProjectDir` functions._
+_Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublic` and `getProjectDir` functions._
 
 _The functions related to directories can take a string as a parameter which will be concatenated to the directory returned. Example:_
 
 ```php
-getPublicDir('home.png');
+getPublic('home.png');
 //In this case it will return 'localhost/wolff/public/home.png'
 ```
 
