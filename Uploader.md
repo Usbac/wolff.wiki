@@ -27,11 +27,11 @@ $uploader->getMaxSize();
 
 ### Directory
 
-By default every file is uploaded to the public folder.
+By default every file is uploaded to the server root folder.
 But you can change the default directory this way:
 
 ```php
-$uploader->setDirectory('images');
+$uploader->setDirectory(getPublic('images'));
 ```
 
 This will upload any file to the public/images folder.
