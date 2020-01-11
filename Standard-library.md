@@ -156,6 +156,29 @@ wolffVersion();
 
 ## Others
 
+### Value
+
+Returns the specified key from the given array. If the given key doesn't exists it will simply return `null`.
+
+```php
+$arr = [
+    'name' => 'Margaret',
+    'age'  => 63
+];
+
+val($arr, 'name');
+```
+
+That should return the string `Margaret`.
+
+The key accepts dot notation:
+
+```php
+val($arr, 'user.name');
+```
+
+That should be the equivalent to `$arr['user']['name']`.
+
 ### Echo and die
 
 Echo a variable and then die (for debugging purposes).
