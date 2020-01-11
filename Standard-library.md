@@ -15,6 +15,24 @@ getPublic('home.png');
 //In this case it will return 'localhost/wolff/public/home.png'
 ```
 
+### Get config value
+
+Returns the specified key value from the `CONFIG` array. If the given key doesn't exists it will simply return `null`.
+
+```php
+config('root_dir');
+```
+
+That is the equivalent to `CONFIG['root_dir']`.
+
+The key accepts dot notation:
+
+```php
+config('db.password');
+```
+
+That is the equivalent to `CONFIG['db']['password']`.
+
 ### Get server
 
 Returns the current server.
