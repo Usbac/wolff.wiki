@@ -101,6 +101,8 @@ Str::interpolate('Your firstname is {first} and your lastname is {last}', $value
 
 That will return `Your firstname is john and your lastname is doe`.
 
+_If the given array is empty, the method will return the original string._
+
 ### swap
 
 Returns a string with the two indicated substrings swapped.
