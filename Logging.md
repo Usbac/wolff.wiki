@@ -32,6 +32,17 @@ Logging a simple information:
 Log::info('Welcome to Wolff.');
 ```
 
+The methods to logging data can take an optional second parameter which must be an associative array with values to interpolate in the string. This works with the `\Utilities\Str` interpolate method.
+
+```php
+$values = [
+    'name' => 'Thomas',
+    'page' => getCurrentPage()
+];
+
+Log::Debug('The current user is {name} in the page {page}', $values);
+```
+
 Obviously there are different levels for the messages, these are the available:
 
 | Levels      |
