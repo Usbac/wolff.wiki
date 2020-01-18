@@ -234,7 +234,7 @@ The `user_id` variable will be available for the next 5 years only in the 'profi
 Unset a COOKIE variable:
 
 ```php
-Request::unsetGet('name');
+Request::unsetCookie('name');
 ```
 
 If no parameter is passed to the function, all of the `$_COOKIE` array content will be unset.
