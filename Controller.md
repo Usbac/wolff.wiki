@@ -24,7 +24,7 @@ The first parameter must be the controller name, the second parameter must be th
 Controller::method('client', 'getClientById', [ $client_id ]);
 ```
 
-That will call the `getClientById` method of the `client` controller using the second parameter as the parameters.
+That will call the `getClientById` method of the `client` controller using the third parameter as the parameters.
 
 ### Closure
 
