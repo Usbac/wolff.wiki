@@ -105,7 +105,7 @@ class sayHello {
 }
 ```
 
-## Utilities
+## General methods
 
 The middleware class has some useful methods.
 
