@@ -53,3 +53,5 @@ If you have any problem during the installation, just remember to clear the Comp
 Once you're done with the Wolff installation, you should have a `wolff` folder, move that folder to your server root (which commonly is `var/www/html` or `C:\xampp\htdocs`).
 
 After that, start your localhost server and go to the link: `localhost/wolff`. You should be able to see the Wolff welcome page :).
+
+Another alternative is using the PHP build-in web server, move to your `wolff/public` folder and run the following command in your terminal: `php -S localhost:8000`.
