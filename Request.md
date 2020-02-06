@@ -49,7 +49,7 @@ Request::hasGet('name');
 Set a GET variable:
 
 ```php
-Request::setGet('name');
+Request::setGet('name', 'Margaret Brown');
 ```
 
 ### Unset
@@ -88,7 +88,7 @@ Request::hasPost('name');
 Set a POST variable:
 
 ```php
-Request::setPost('name');
+Request::setPost('name', 'Margaret Brown');
 ```
 
 ### Unset
