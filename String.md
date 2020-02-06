@@ -167,7 +167,7 @@ Returns all the given strings concatenated into one.
 Str::concat('Lorem ', 'ipsum ', 'dolor');
 ```
 
-`Returns Lorem ipsum dolor`.
+Returns `Lorem ipsum dolor`.
 
 ### toString
 
