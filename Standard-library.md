@@ -363,6 +363,10 @@ local();
 
 Returns true if the current code is running in a Command Line Interface, false otherwise.
 
+```php
+inCli();
+```
+
 ### Get current page
 Returns the current url relative to the project root directory.
 
