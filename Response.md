@@ -1,4 +1,6 @@
-New responses can be made throught the `Response` class. First you need to `use Core\Response` in your class, then you can use the following methods.
+New responses can be made throught the Wolff `Response` class. 
+
+Remember to `use Core\Response`.
 
 ## Basics
 
@@ -19,14 +21,6 @@ $response->header('Content-Type', 'text/html; charset=utf-8')
 ```
 
 ## Methods
-
-### getHeaders
-
-Returns all the response headers (as an associative array).
-
-```php
-$response->getHeaders();
-```
 
 ### Set HTTP code
 
@@ -61,6 +55,14 @@ $response->header('Content-Type', 'text/html; charset=utf-8');
 ```
 
 The first parameter is the header's key, the second is the header's value.
+
+### Get headers
+
+Returns all the response headers (as an associative array).
+
+```php
+$response->getHeaders();
+```
 
 ### Remove header
 
