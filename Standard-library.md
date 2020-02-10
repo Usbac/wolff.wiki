@@ -179,6 +179,16 @@ val($arr, 'user.name');
 
 That should be the equivalent to `$arr['user']['name']`.
 
+### Average
+
+Returns the average value of the given numbers array.
+
+```php
+average([ 2.5, 5.46, 4, 9 ]);
+```
+
+That should return `5.24`.
+
 ### Echo and die
 
 Echo a variable and then die (for debugging purposes).
