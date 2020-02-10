@@ -2,159 +2,7 @@ Beside the custom libraries you can use and create in Wolff, there’s the stand
 
 These functions are accessible from anywhere inside Wolff just like the native PHP functions.
 
-## Config
-
-You can get the configuration constants through the following functions.
-
-_Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublic` and `getProjectDir` functions._
-
-_The functions related to directories can take a string as a parameter which will be concatenated to the directory returned. Example:_
-
-```php
-getPublic('home.png');
-//In this case it will return 'localhost/wolff/public/home.png'
-```
-
-### Get config value
-
-Returns the specified key value from the `CONFIG` array. If the given key doesn't exists it will simply return `null`.
-
-```php
-config('root_dir');
-```
-
-That is the equivalent to `CONFIG['root_dir']`.
-
-The key accepts dot notation:
-
-```php
-config('db.password');
-```
-
-That is the equivalent to `CONFIG['db']['password']`.
-
-### Get server
-
-Returns the current server.
-
-```php
-getServer();
-```
-
-### Get database
-
-Returns the current database name.
-
-```php
-getDB();
-```
-
-### Get database management system
-
-Returns the current database management system.
-
-```php
-getDBMS();
-```
-
-### Get database user
-
-Returns the current database username.
-
-```php
-getDbUser();
-```
-
-### Get database password
-
-Returns the current database username password.
-
-```php
-getDbPass();
-```
-
-### Get language
-
-Returns the current language being used by Wolff.
-
-```php
-getLanguage();
-```
-
-### Get directory
-
-Returns the project root path.
-
-```php
-getDir();
-```
-
-### Get project directory
-
-Returns the project root path relative to the server root.
-
-```php
-getProjectDir();
-```
-
-### Get system directory
-
-Returns the system folder path.
-
-```php
-getSystemDir();
-```
-
-### Get app directory
-
-Returns the app folder path.
-
-```php
-getAppDir();
-```
-
-### Get public path
-
-Returns the public folder path.
-
-```php
-getPublic();
-```
-
-### Get cache directory
-
-Returns the cache folder path.
-
-```php
-getCacheDir();
-```
-
-### Get page title
-
-Returns the current page title.
-
-```php
-getPageTitle();
-```
-
-### Get main page
-
-Returns the current main page.
-
-```php
-getMainPage();
-```
-
-### Get Wolff version
-
-Returns the current version of Wolff.
-
-```php
-wolffVersion();
-//In this case it should return 2.0
-```
-
-## Others
+## General
 
 ### Value
 
@@ -398,6 +246,158 @@ Returns the time between the page load start and the current time in seconds as 
 
 ```php
 getBenchmark();
+```
+
+## Config
+
+You can get the configuration constants through the following functions.
+
+_Keep in mind that the paths returned by the `config.php` functions are relative to the server root, except for the `getPublic` and `getProjectDir` functions._
+
+_The functions related to directories can take a string as a parameter which will be concatenated to the directory returned. Example:_
+
+```php
+getPublic('home.png');
+//In this case it will return 'localhost/wolff/public/home.png'
+```
+
+### Get config value
+
+Returns the specified key value from the `CONFIG` array. If the given key doesn't exists it will simply return `null`.
+
+```php
+config('root_dir');
+```
+
+That is the equivalent to `CONFIG['root_dir']`.
+
+The key accepts dot notation:
+
+```php
+config('db.password');
+```
+
+That is the equivalent to `CONFIG['db']['password']`.
+
+### Get server
+
+Returns the current server.
+
+```php
+getServer();
+```
+
+### Get database
+
+Returns the current database name.
+
+```php
+getDB();
+```
+
+### Get database management system
+
+Returns the current database management system.
+
+```php
+getDBMS();
+```
+
+### Get database user
+
+Returns the current database username.
+
+```php
+getDbUser();
+```
+
+### Get database password
+
+Returns the current database username password.
+
+```php
+getDbPass();
+```
+
+### Get language
+
+Returns the current language being used by Wolff.
+
+```php
+getLanguage();
+```
+
+### Get directory
+
+Returns the project root path.
+
+```php
+getDir();
+```
+
+### Get project directory
+
+Returns the project root path relative to the server root.
+
+```php
+getProjectDir();
+```
+
+### Get system directory
+
+Returns the system folder path.
+
+```php
+getSystemDir();
+```
+
+### Get app directory
+
+Returns the app folder path.
+
+```php
+getAppDir();
+```
+
+### Get public path
+
+Returns the public folder path.
+
+```php
+getPublic();
+```
+
+### Get cache directory
+
+Returns the cache folder path.
+
+```php
+getCacheDir();
+```
+
+### Get page title
+
+Returns the current page title.
+
+```php
+getPageTitle();
+```
+
+### Get main page
+
+Returns the current main page.
+
+```php
+getMainPage();
+```
+
+### Get Wolff version
+
+Returns the current version of Wolff.
+
+```php
+wolffVersion();
+//In this case it should return 2.0
 ```
 
 # Adding functions to the Standard library
