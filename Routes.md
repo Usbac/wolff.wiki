@@ -76,7 +76,7 @@ Route::delete('main_page', function() {
 
 ### Specifying content-type
 
-You can specify the content type of the route using one of the following prefixes: `json:`, `plain:` and `xml:`.
+You can specify the content type of the route using one of the following prefixes: `csv:`, `json:`, `pdf:`, `plain:` and `xml:`.
 
 Example: 
 
