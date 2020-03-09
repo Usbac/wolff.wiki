@@ -88,6 +88,18 @@ Route::get('json:users/get/{id}', function() {
 
 That will set the content-type of the route to `application/json`. If no content type is specified, by default `text/html` will be used.
 
+## Routes by code
+
+You can define routes that will be executed based on an HTTP status code using the `code` method.
+
+```js
+Route::code('404', function() {
+        echo 'Not found :(';
+});
+```
+
+That function will be executed only when the current status code is `404`.
+
 ## Controller loading
 
 You can load a controller in a easier way if you pass a string as the second parameter. It'll be taken as the name of the controller which will be loaded.
