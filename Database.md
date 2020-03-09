@@ -304,6 +304,23 @@ DB::getTableSchema('user');
 
 The DB class has some fast methods you can use
 
+### Insert
+
+Will insert the given data into the specified table.
+The first parameter must be the table name where the data will be inserted, the second parameter must be an associative array with data.
+
+Take in mind that the array keys will be directly mapped to the column names.
+
+```php
+DB::insert('product', [
+        'name'     => 'phone',
+        'model'    => 'PHN001'
+        'quantity' => 5
+]);
+```
+
+That will basically the same as `INSERT INTO 'product' (name, model, quantity) VALUES ('phone', 'PHN001', '5')`.
+
 ### Select all
 
 Will return the result of a `SELECT * FROM` query.
