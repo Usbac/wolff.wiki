@@ -4,6 +4,29 @@ These functions are accessible from anywhere inside Wolff just like the native P
 
 ## General
 
+### Is associative
+
+Returns true if the given array is associative, false otherwise.
+
+Take in mind that in the context of the function, an associative array is an array with non-numeric keys.
+
+```php
+$arr = [
+    'name' => 'Margaret',
+    'age'  => 63
+];
+
+isAssoc($arr);
+```
+
+That should return `true`.
+
+```php
+isAssoc([ 'Margaret', 'Thomas', 'Edward' ]);
+```
+
+That should return `false`.
+
 ### Value
 
 Returns the specified key from the given array. If the given key doesn't exists it will simply return `null`.
