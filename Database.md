@@ -307,6 +307,7 @@ The DB class has some fast methods you can use
 ### Insert
 
 Will insert the given data into the specified table.
+
 The first parameter must be the table name where the data will be inserted, the second parameter must be an associative array with data.
 
 Take in mind that the array keys will be directly mapped to the column names.
@@ -319,7 +320,7 @@ DB::insert('product', [
 ]);
 ```
 
-That will basically the same as `INSERT INTO 'product' (name, model, quantity) VALUES ('phone', 'PHN001', '5')`.
+That will be the same as `INSERT INTO 'product' (name, model, quantity) VALUES ('phone', 'PHN001', '5')`.
 
 ### Select all
 
