@@ -4,6 +4,8 @@ The Wolff view class is the one responsible for rendering and managing views.
 
 ## General methods
 
+_Keep in mind that the below methods can take files with a `php` or `html` extension if you specify it, like in this example: `sub/home.html` or `blog/page.php`._
+
 ### Render
 
 `render(string $dir[, array $data[, bool $cache]])`
@@ -76,4 +78,4 @@ Returns `true` if the given view file exists, `false` otherwise.
 View::exists('home');
 ```
 
-That will return true only if the `app/views/home.wlf` file exists, false otherwise.
+That will return `true` only if the `app/views/home.wlf` file exists, `false` otherwise.
