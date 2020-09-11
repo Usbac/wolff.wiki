@@ -1,104 +1,83 @@
-`Wolff\Core\Cache`
+Configuration is a vital part of any application, the Wolff configuration can be defined in two ways, a `system/config.php` file and an environment file.
 
-The views use by default a cache system.
+## Config file
 
-When loading a view, a file titled `tmp_{fileDirectory}.php` will be created in the cache folder if it doesn't exists already.
+The config file has the following definitions/keys inside an array that is being returned by the file itself.
 
-So the view will be loader from that file and any change made to the original file will not be displayed until the cache file expires or is deleted manually.
+* **db**:
 
-You can perfectly refresh the cache deleting the cache folder content or the folder itself.
+    * **dbms**: the database driver, you can choose between `mysql`, `pgsql` and `sqlite`.
 
-If you want to force a view to don't use the cache system, you can pass a false value to the `render` method of the `Wolff\Core\View` class as the third parameter.
+    * **server**: the database host name (usually it’s refered to as localhost).
 
-```php
-View::render('home', $data, false);
-```
+    * **name**: the database name.
 
-That will force that view to don't use the cache system, keep in mind that the loading time could increase due to this.
+    * **port**: the connection port (this key is optional).
 
-The default life time for a cache file is One week.
+    * **username**: the database username.
 
-## Methods
+    * **password**: the database username password.
 
-### Is enabled
+* **env_file**: The path of the .env file, by default it's `.env`.
 
-`isEnabled()`
+* **env_override**: If `true` the environment variables will override the config data in the `Wolff\Core\Config` class and the `config` function helper. (The environment keys are converted to lowercase in the override proccess).
 
-Returns `true` if the cache system is enabled, `false` otherwise.
+* **language**: the site's main language.
 
-```php
-Cache::isEnabled();
-```
+* **log_on**: the log status, `true` for enabling the use of the log system, `false` for disabling it.
 
-### Get cache content
+* **development_on**: the development status, `true` if the project is in an development environment, `false` otherwise (in a development environment all the errors will be displayed).
 
-`get(string $dir)`
+* **template_on**: the template system status, `true` for enabling the template in the views, `false` for disable it.
 
-Returns the content of the specified cache file.
+* **cache_on**: the cache status, `true` for enabling the use of cache, `false` for disable it.
 
-```php
-Cache::get('home');
-```
+* **stdlib_on**: the standard library status, `true` for enabling its functions in the global namespace, `false` for disable them.
 
-That will return the content of the home cache file (`tmp_home.php`).
+* **maintenance_on**: the maintenance mode status, `true` for putting the page in maintenance,` false` for not.
 
-### Create file
+## Environment
 
-`set(string $dir, string $content)`
+The data of the environment file (defined in the `system/config.php` file) can be accessed through:
 
-Creates a cache file.
+* The `getenv` function.
+* `$_ENV` superglobal array.
+* The `Wolff\Core\Config` array. *
+* The `config` function of the standard library. *
 
-```php
-$file_content = '<h2>Hello</h2>';
-Cache::set('home', $file_content);
-```
+\* Only accesible if the `env_override` is set to `true` in the `system/config.php` file.
 
-The first parameter is the desired directory for the cache file, the second is the content that will be written into that file.
+_Keep in mind that the environment key must be written in lowercase for the `config` function of the standard library and the `get` method of the `Wolff\Core\Config` class. Meaning that `$_ENV['LANGUAGE']` is equivalent to `config('language')`._
 
-This method returns the path of the created cache file.
+## Config class
 
-### Create folder
+The `Wolff\Core\Config` class has the `get` method which can be used to get the current configuration.
 
-`mkdir()`
-
-Makes the cache folder if it doesn't already exists.
+`get([string $key])`
 
 ```php
-Cache::mkdir();
+Wolff\Core\Config::get('title');
 ```
 
-### Has
+It returns the config or environment value of the given key (depending if the `env_override` is set to `true` or not).
 
-`has(string $dir)`
+### Example
 
-Returns `true` if the given cache key exists, `false` otherwise.
+system/config.php:
 
 ```php
-Cache::has('home');
+return [
+    'language' => 'english',
+
+    'env_file'     => 'system/.env',
+    'env_override' => false,
+];
 ```
 
-That will return true if the home cache file exists, false otherwise.
+system/.env:
 
-### Delete
-
-`delete(string $dir)`
-
-Deletes the specified cache file.
-
-```php
-Cache::delete('home');
+```
+LANGUAGE='spanish'
 ```
 
-That will delete the home cache file (`cache/tmp_home.php`).
-
-### Clear
-
-`clear`
-
-Deletes all the cache file.
-
-```php
-Cache::clear();
-```
-
-That will delete all the cache files.
+In this case `Wolff\Core\Config::get('language')` and `config('language')` will return `english`. If you set `env_override` to `true`, both will return `spanish` instead.
